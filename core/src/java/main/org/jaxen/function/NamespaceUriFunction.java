@@ -138,7 +138,9 @@ public class NamespaceUriFunction implements Function
             }
             else if ( nav.isElement( first ) )
             {
-                return nav.getElementNamespaceUri( first );
+                String uri = nav.getElementNamespaceUri( first );
+                if (uri == null) return "";
+                return uri;
             }
             else if ( nav.isAttribute( first ) )
             {

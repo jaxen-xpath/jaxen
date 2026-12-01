@@ -19,6 +19,9 @@
         Stack overflow exception messages now include the XPath expression that caused the problem. Unexpected runtime exceptions (which indicate bugs
         in Jaxen or its navigator) are wrapped in JaxenException to
         avoid unexpectedly bringing down the entire program.</p>
+
+        <p><code>namespace-uri()</code> now returns an empty string for an element in no namespace
+        instead of null.</p>
       </section>
 
       <section name="Jaxen 2.0.6">
