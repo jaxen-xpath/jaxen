@@ -105,7 +105,15 @@ public class NamespaceURITest extends TestCase {
         XPath xpath = new DOMXPath( "namespace-uri(/aaa)" );
         String result = (String) xpath.evaluate(doc);
         assertEquals("", result);
-    }    
+    }
+
+    public void testNamespaceURIOfElementWithoutNamespace() throws JaxenException
+    {
+        Document document = builder.getDOMImplementation().createDocument(null, "a", null);
+        XPath xpath = new DOMXPath( "namespace-uri(/*)" );
+        Object result = xpath.evaluate(document);
+        assertEquals("", result);
+    }
 
     public void testNamespaceURIOfProcessingInstructionIsEmptyString() throws JaxenException
     {
