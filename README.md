@@ -33,7 +33,7 @@ To add a dependency using Gradle:
 
 ```gradle
 dependencies {
-  compile 'jaxen:jaxen:2.1.0'
+  implementation 'jaxen:jaxen:2.1.0'
 }
 ```
 
