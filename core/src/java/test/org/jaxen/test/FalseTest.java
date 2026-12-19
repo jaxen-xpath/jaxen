@@ -129,6 +129,29 @@ public class FalseTest extends TestCase {
         assertFalse(result.booleanValue());
     } 
 
+    public void testRelationalOperatorsConvertNodeSetToBooleanWhenOtherOperandIsBoolean() throws JaxenException
+    {
+        assertTrue(evaluate("/nonexistent < true()"));
+        assertTrue(evaluate("/nonexistent <= true()"));
+        assertFalse(evaluate("/nonexistent > true()"));
+        assertFalse(evaluate("/nonexistent >= true()"));
+
+        assertFalse(evaluate("/root < false()"));
+        assertFalse(evaluate("/root <= false()"));
+        assertTrue(evaluate("/root > false()"));
+        assertTrue(evaluate("/root >= false()"));
+
+        assertTrue(evaluate("true() > /nonexistent"));
+        assertFalse(evaluate("true() <= /nonexistent"));
+        assertTrue(evaluate("false() < /root"));
+        assertFalse(evaluate("false() >= /root"));
+    }
+
+    private boolean evaluate(String expression) throws JaxenException
+    {
+        return ((Boolean) new DOMXPath(expression).evaluate(doc)).booleanValue();
+    }
+
     public void testFalse() throws JaxenException
     {
         XPath xpath = new DOMXPath( "false()" );

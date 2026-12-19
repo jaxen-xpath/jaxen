@@ -46,6 +46,7 @@ import java.util.List;
 import org.jaxen.Context;
 import org.jaxen.JaxenException;
 import org.jaxen.Navigator;
+import org.jaxen.function.BooleanFunction;
 import org.jaxen.function.NumberFunction;
 
 abstract class DefaultRelationalExpr extends DefaultTruthExpr implements RelationalExpr 
@@ -117,22 +118,10 @@ abstract class DefaultRelationalExpr extends DefaultTruthExpr implements Relatio
       }
     
     if (isBoolean(rhsValue) && isSet(lhsValue)) {
-        List left = convertToList( lhsValue );
-        if (left.isEmpty()) {
-            return evaluateObjectObject(rhsValue, Boolean.FALSE, nav) ? Boolean.TRUE : Boolean.FALSE;
-        }
-        else {
-            return evaluateObjectObject(rhsValue, Boolean.TRUE, nav) ? Boolean.TRUE : Boolean.FALSE;
-        }
+        lhsValue = BooleanFunction.evaluate(lhsValue, nav);
     }
     else if (isBoolean(lhsValue) && isSet(rhsValue)) {
-        List right = convertToList( rhsValue );
-        if (right.isEmpty()) {
-            return evaluateObjectObject(lhsValue, Boolean.FALSE, nav) ? Boolean.TRUE : Boolean.FALSE;
-        }
-        else {
-            return evaluateObjectObject(lhsValue, Boolean.TRUE, nav) ? Boolean.TRUE : Boolean.FALSE;
-        }
+        rhsValue = BooleanFunction.evaluate(rhsValue, nav);
     }
     
     if( eitherIsSet( lhsValue, rhsValue ) )
