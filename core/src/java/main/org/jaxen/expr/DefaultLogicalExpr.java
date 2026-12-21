@@ -41,6 +41,11 @@
 
 package org.jaxen.expr;
 
+import java.util.List;
+
+import org.jaxen.Context;
+import org.jaxen.function.BooleanFunction;
+
 abstract class DefaultLogicalExpr extends DefaultTruthExpr implements LogicalExpr
 {
     DefaultLogicalExpr(Expr lhs,
@@ -48,5 +53,14 @@ abstract class DefaultLogicalExpr extends DefaultTruthExpr implements LogicalExp
     {
         super( lhs,
                rhs );
+    }
+
+    abstract boolean shortCircuitValue();
+
+    @Override
+    Object evaluateChain(List<Object> values, Context context)
+    {
+        // Earlier operands have already been checked for short-circuiting.
+        return BooleanFunction.evaluate(values.get(0), context.getNavigator());
     }
 }

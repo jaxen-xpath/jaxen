@@ -48,6 +48,7 @@ import java.util.Stack;
 
 import org.jaxen.Context;
 import org.jaxen.JaxenException;
+import org.jaxen.function.BooleanFunction;
 
 abstract class DefaultBinaryExpr extends DefaultExpr implements BinaryExpr
 {
@@ -142,7 +143,8 @@ abstract class DefaultBinaryExpr extends DefaultExpr implements BinaryExpr
      * work stack, avoiding recursion across distinct operator types that could
      * otherwise overflow the call stack for deeply nested expressions.
      * 
-     * <p>Each {@code DefaultBinaryExpr} node expands into its flattened operand
+     * <p>Logical operators evaluate one operand at a time, from left to right.
+     * Each other binary expression expands into its flattened operand
      * list via {@link #flattenChain()}, and the resulting values are combined by
      * {@link #evaluateChain(List, Context)}.  Non-binary sub-expressions are
      * evaluated with their own {@code evaluate} implementations.
@@ -167,6 +169,23 @@ abstract class DefaultBinaryExpr extends DefaultExpr implements BinaryExpr
                     vals[i] = resultStack.pop();
                 }
                 resultStack.push(frame.expr.evaluateChain(Arrays.asList(vals), context));
+            }
+            else if (item instanceof LogicalFrame)
+            {
+                LogicalFrame frame = (LogicalFrame) item;
+                Boolean value = BooleanFunction.evaluate(resultStack.pop(), context.getNavigator());
+                if (value.booleanValue() == frame.expr.shortCircuitValue())
+                {
+                    resultStack.push(value);
+                }
+                else
+                {
+                    frame.scheduleNext(workStack);
+                }
+            }
+            else if (item instanceof DefaultLogicalExpr)
+            {
+                new LogicalFrame((DefaultLogicalExpr) item).scheduleNext(workStack);
             }
             else if (item instanceof DefaultBinaryExpr)
             {
@@ -203,6 +222,28 @@ abstract class DefaultBinaryExpr extends DefaultExpr implements BinaryExpr
      */
     abstract Object evaluateChain(List<Object> values, Context context)
             throws JaxenException;
+
+    /** Resume a logical chain only if its previous operand was inconclusive. */
+    private static final class LogicalFrame
+    {
+        final DefaultLogicalExpr expr;
+        final List<Expr> operands;
+        int next;
+
+        LogicalFrame(DefaultLogicalExpr expr)
+        {
+            this.expr = expr;
+            operands = expr.flattenChain();
+            next = operands.size() - 1;
+        }
+
+        void scheduleNext(Stack<Object> workStack)
+        {
+            // The last operand determines the result if we reach it.
+            workStack.push(next == 0 ? new EvalFrame(expr, 1) : this);
+            workStack.push(operands.get(next--));
+        }
+    }
 
     /** Carry state on the work stack for combining evaluated operands. */
     private static final class EvalFrame

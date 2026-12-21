@@ -83,7 +83,7 @@ public class BooleanTest extends TestCase {
 
     public void testShortCircuitInsideComparison() throws JaxenException
     {
-        assertEquals(Boolean.TRUE, new DOMXPath("(true() or (false() and $missing)) = true()").evaluate(doc));
+        assertEquals(Boolean.TRUE, new DOMXPath("(true() or (true() and $missing)) = true()").evaluate(doc));
     }
 
     public void testRequiredLogicalOperandsAreEvaluated() throws JaxenException
