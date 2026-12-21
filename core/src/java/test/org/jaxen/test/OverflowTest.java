@@ -198,13 +198,13 @@ public class OverflowTest extends TestCase
     public void testDeepMixedOperators() throws Exception
     {
         // Build a right-associative alternating and/or tree TERMS levels deep:
-        //   1 and (1 or (1 and (1 or (... 1 ...))))
-        // All leaf values are 1 (boolean-true), so the whole expression is true.
+        //   1 and (0 or (1 and (0 or (... 1 ...))))
+        // Each operator must evaluate its right operand to reach the final 1.
         DefaultXPathFactory factory = new DefaultXPathFactory();
         Expr expr = factory.createNumberExpr( 1 );
         for ( int i = 0; i < TERMS - 1; i++ )
         {
-            Expr lhs = factory.createNumberExpr( 1 );
+            Expr lhs = factory.createNumberExpr( i % 2 == 0 ? 1 : 0 );
             expr = ( i % 2 == 0 )
                 ? factory.createAndExpr( lhs, expr )
                 : factory.createOrExpr( lhs, expr );

@@ -41,12 +41,6 @@
 
 package org.jaxen.expr;
 
-import java.util.List;
-import org.jaxen.Context;
-import org.jaxen.JaxenException;
-import org.jaxen.Navigator;
-import org.jaxen.function.BooleanFunction;
-
 class DefaultOrExpr extends DefaultLogicalExpr 
 {
 
@@ -65,18 +59,9 @@ class DefaultOrExpr extends DefaultLogicalExpr
         return "or";
     }
 
-    Object evaluateChain(List<Object> values, Context context) throws JaxenException
+    @Override
+    boolean shortCircuitValue()
     {
-        Navigator nav = context.getNavigator();
-        for (int i = values.size() - 1; i >= 0; i--)
-        {
-            Boolean value = BooleanFunction.evaluate( values.get(i), nav );
-            if ( value.booleanValue() )
-            {
-                return Boolean.TRUE;
-            }
-        }
-        return Boolean.FALSE;
+        return true;
     }
-    
 }
