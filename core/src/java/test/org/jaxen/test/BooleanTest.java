@@ -50,6 +50,7 @@ import junit.framework.TestCase;
 import org.jaxen.BaseXPath;
 import org.jaxen.FunctionCallException;
 import org.jaxen.JaxenException;
+import org.jaxen.UnresolvableException;
 import org.jaxen.dom.DOMXPath;
 import org.w3c.dom.Document;
 
@@ -66,6 +67,39 @@ public class BooleanTest extends TestCase {
         factory.setNamespaceAware(true);
         DocumentBuilder builder = factory.newDocumentBuilder();
         doc = builder.newDocument();
+    }
+
+    public void testAndShortCircuits() throws JaxenException
+    {
+        assertEquals(Boolean.FALSE, new DOMXPath("false() and $missing").evaluate(doc));
+        assertEquals(Boolean.FALSE, new DOMXPath("true() and 0 and count(1)").evaluate(doc));
+    }
+
+    public void testOrShortCircuits() throws JaxenException
+    {
+        assertEquals(Boolean.TRUE, new DOMXPath("true() or $missing").evaluate(doc));
+        assertEquals(Boolean.TRUE, new DOMXPath("false() or 1 or count(1)").evaluate(doc));
+    }
+
+    public void testShortCircuitInsideComparison() throws JaxenException
+    {
+        assertEquals(Boolean.TRUE, new DOMXPath("(true() or (false() and $missing)) = true()").evaluate(doc));
+    }
+
+    public void testRequiredLogicalOperandsAreEvaluated() throws JaxenException
+    {
+        for (String expression : new String[] { "true() and $missing", "false() or $missing" })
+        {
+            try
+            {
+                new DOMXPath(expression).evaluate(doc);
+                fail(expression);
+            }
+            catch (UnresolvableException expected)
+            {
+                // The left operand alone cannot determine the result.
+            }
+        }
     }
 
     // test case for JAXEN-55
