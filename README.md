@@ -10,7 +10,8 @@ DOM, XOM, dom4j, and JDOM. It is also possible to write
 adapters that treat non-XML trees such as compiled Java byte code
 or Java beans as XML, thus enabling you to query these trees with XPath too.
 
-The current version is *2.1.0*. This release requires Java 1.5 or later.
+Development builds require Java 7 or later.
+The current release, *2.1.0*, runs on Java 5 or later.
 If you're still using Java 1.4 or earlier, try Jaxen 1.2.0. 
 If you're still using Java 1.3 or earlier, try Jaxen 1.1.6.
 There are bug fixes in 2.0.x that are not available in earlier releases,
@@ -39,7 +40,7 @@ dependencies {
 
 ## Building from Source
 
-To build Jaxen from source, you need Java 8+ and Maven 3.6.3+. The project includes a Maven wrapper for convenience:
+To build Jaxen from source, use a JDK that supports the Java 7 compiler target, such as JDK 8 or 17. CI compiles with JDK 8. Use the included Maven wrapper or Maven 3.6.3+.
 
 ```bash
 # Using Maven wrapper (recommended)
@@ -68,7 +69,7 @@ The reproducible build timestamp is configured in the `project.build.outputTimes
 
 Jaxen includes comprehensive automated API compatibility checking:
 
-1. **Java API Compatibility**: Uses Animal Sniffer to ensure code only uses APIs available in Java 1.5
+1. **Java API Compatibility**: Uses Animal Sniffer to ensure code only uses APIs available in Java 7
 2. **Jaxen API Protection**: Uses Japicmp to detect breaking changes to jaxen's own public API
 
 This dual approach helps maintain backward compatibility and prevents accidental introduction of breaking changes.
