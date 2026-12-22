@@ -92,8 +92,7 @@ public class PrecedingSiblingAxisIterator implements Iterator
         
         Object parent = this.navigator.getParentNode( this.contextNode );
 
-        if ( parent != null && !navigator.isNamespace(contextNode) )
-        {
+        if ( parent != null && !navigator.isNamespace(contextNode) ) {
             Iterator childIter = this.navigator.getChildAxisIterator( parent );
             LinkedList siblings = new LinkedList();
             
