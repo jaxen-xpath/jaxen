@@ -78,9 +78,12 @@ public class FollowingAxisIterator implements Iterator
     {
         this.contextNode = contextNode;
         this.navigator = navigator;
-        // Namespace nodes precede the children of their owner in document order.
         if ( navigator.isNamespace(contextNode) )
         {
+            // The owner's descendants follow the namespace node in document
+            // order, but the owner's following axis would skip them. Start with
+            // its children so goForward() visits each child's entire subtree
+            // before goUp() continues with the owner's following siblings.
             Object owner = navigator.getParentNode(contextNode);
             this.siblings = owner == null ? JaxenConstants.EMPTY_ITERATOR
                                           : navigator.getChildAxisIterator(owner);
