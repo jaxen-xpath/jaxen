@@ -251,16 +251,14 @@ public class DocumentNavigator extends org.jaxen.DefaultNavigator
     //
 
     public Iterator getParentAxisIterator(Object o) {
-        Object parent = null;
-        if (o instanceof Node) {
-            parent = ((Node)o).getParent();
-        } else if (isNamespace(o)) {
-            parent = ((XPathNamespace)o).getElement();
-        }
+        Object parent = getParentNode(o);
         return (parent != null ? new SingleObjectIterator(parent) : null);
     }
 
-    public Object getParentNode(Object o)  {
+    public Object getParentNode(Object o) {
+        if (o instanceof XPathNamespace) {
+            return ((XPathNamespace)o).getElement();
+        }
         return (o instanceof Node ? ((Node)o).getParent() : null);
     }
 
@@ -375,23 +373,24 @@ public class DocumentNavigator extends org.jaxen.DefaultNavigator
             return JaxenConstants.EMPTY_ITERATOR;
         }
         Map nsMap = new HashMap();
-        Element elt = (Element)o;
-        ParentNode parent = elt;
+        // Inherited bindings also belong to the element whose namespace axis we are evaluating.
+        Element owner = (Element)o;
+        ParentNode parent = owner;
         
         while (parent instanceof Element) {
-            elt = (Element)parent;
+            Element elt = (Element)parent;
             String uri    = elt.getNamespaceURI();
             String prefix = elt.getNamespacePrefix();
-            addNamespaceForElement(elt, uri, prefix, nsMap);
+            addNamespaceForElement(owner, uri, prefix, nsMap);
             int count = elt.getNamespaceDeclarationCount();
             for (int i = 0; i < count; i++) {
                 prefix = elt.getNamespacePrefix(i);
                 uri    = elt.getNamespaceURI(prefix);
-                addNamespaceForElement(elt, uri, prefix, nsMap);
+                addNamespaceForElement(owner, uri, prefix, nsMap);
             }
             parent = elt.getParent();
         }
-        addNamespaceForElement(elt, "http://www.w3.org/XML/1998/namespace", "xml", nsMap);
+        addNamespaceForElement(owner, "http://www.w3.org/XML/1998/namespace", "xml", nsMap);
 
         return nsMap.values().iterator();
     }

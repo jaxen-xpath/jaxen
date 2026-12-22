@@ -78,7 +78,17 @@ public class FollowingAxisIterator implements Iterator
     {
         this.contextNode = contextNode;
         this.navigator = navigator;
-        this.siblings = navigator.getFollowingSiblingAxisIterator(contextNode);
+        // Namespace nodes precede the children of their owner in document order.
+        if ( navigator.isNamespace(contextNode) )
+        {
+            Object owner = navigator.getParentNode(contextNode);
+            this.siblings = owner == null ? JaxenConstants.EMPTY_ITERATOR
+                                          : navigator.getChildAxisIterator(owner);
+        }
+        else
+        {
+            this.siblings = navigator.getFollowingSiblingAxisIterator(contextNode);
+        }
         this.currentSibling = JaxenConstants.EMPTY_ITERATOR;
     }
 

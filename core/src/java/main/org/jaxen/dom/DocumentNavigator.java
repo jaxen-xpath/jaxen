@@ -277,6 +277,11 @@ public class DocumentNavigator extends DefaultNavigator
                     if (node == null) {
                         return null;
                     }
+                    else if (isNamespace(node)) {
+                        Node owner = node.getParentNode();
+                        Node child = owner == null ? null : owner.getFirstChild();
+                        return child == null ? getFirstNode(owner) : child;
+                    }
                     else {
                         Node sibling = node.getNextSibling();
                         if (sibling == null) {
