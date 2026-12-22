@@ -1572,4 +1572,41 @@ public abstract class XPathTestBase extends TestCase
             assertCountXPath(1, context, "parent::Template");
         }
     }
+
+    public void testNamespaceParents() throws JaxenException
+    {
+        Object doc = getNavigator().getDocument("../core/xml/namespaceAxes.xml");
+        Navigator nav = getNavigator();
+        Object owner = createXPath("/r/a").selectSingleNode(doc);
+        for (String prefix : new String[] { "p", "q", "xml" })
+        {
+            String path = "/r/a/namespace::" + prefix;
+            Object namespace = createXPath(path).selectSingleNode(doc);
+            assertNotNull(path, namespace);
+            assertSame(path, owner, createXPath(path + "/parent::*").selectSingleNode(doc));
+            assertSame(path, owner, nav.getParentNode(namespace));
+            Iterator<?> parents = nav.getParentAxisIterator(namespace);
+            assertSame(path, owner, parents.next());
+            assertFalse(path, parents.hasNext());
+        }
+    }
+
+    public void testNamespaceDocumentOrder() throws JaxenException
+    {
+        Object doc = getNavigator().getDocument("../core/xml/namespaceAxes.xml");
+        for (String prefix : new String[] { "q", "p", "xml" })
+        {
+            String path = "/r/a/namespace::" + prefix;
+            List<?> following = createXPath(path + "/following::*").selectNodes(doc);
+            assertEquals(path, 2, following.size());
+            assertSame(path, createXPath("/r/a/b").selectSingleNode(doc), following.get(0));
+            assertSame(path, createXPath("/r/c").selectSingleNode(doc), following.get(1));
+
+            List<?> preceding = createXPath(path + "/preceding::*").selectNodes(doc);
+            assertEquals(path, 1, preceding.size());
+            assertSame(path, createXPath("/r/before").selectSingleNode(doc), preceding.get(0));
+            assertTrue(path, createXPath(path + "/following-sibling::node()").selectNodes(doc).isEmpty());
+            assertTrue(path, createXPath(path + "/preceding-sibling::node()").selectNodes(doc).isEmpty());
+        }
+    }
 }
