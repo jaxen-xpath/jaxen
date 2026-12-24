@@ -88,6 +88,19 @@ public class DOM3NamespaceTest extends TestCase {
     }     
     
     
+    public void testDefaultNamespace() {
+        assertTrue(rootNS.isDefaultNamespace("http://www.root.com/"));
+        assertFalse(rootNS.isDefaultNamespace(null));
+    }
+
+    public void testNoDefaultNamespace() {
+        Document doc = rootNS.getOwnerDocument();
+        NamespaceNode ns = new NamespaceNode(doc.createElementNS(null, "plain"),
+                "xml", "http://www.w3.org/XML/1998/namespace");
+        assertTrue(ns.isDefaultNamespace(null));
+        assertFalse(ns.isDefaultNamespace("http://www.root.com/"));
+    }
+
     public void testGetTextContent() {
         assertEquals("http://www.w3.org/XML/1998/namespace", xmlNS.getTextContent());
     }
