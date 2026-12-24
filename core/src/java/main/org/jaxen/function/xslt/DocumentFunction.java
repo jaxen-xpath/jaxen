@@ -54,8 +54,7 @@ import org.jaxen.function.StringFunction;
  * function, passes that string unchanged to the context navigator's
  * {@link Navigator#getDocument(String)} method, and returns the result.
  *
- * <p>Use an absolute URL. Jaxen does not resolve relative URLs against the
- * base URI of the context node. Resolution depends on the navigator's
+ * <p>Use an absolute URL. Relative URL resolution depends on the navigator's
  * <code>getDocument</code> method. Most navigators resolve relative URLs
  * against the current working directory, so the same relative URL can
  * identify different documents depending on where the application starts.</p>
