@@ -736,17 +736,11 @@ public class NamespaceNode implements Node
 
 
     /**
-     * Return true if the specified URI is the default namespace in
-     * scope (always fails). This method is included solely for 
-     * compatibility with the superclass.
-     * 
-     * @param namespaceURI the URI to check
-     *
-     * @return never
-     * @throws UnsupportedOperationException always
+     * @param namespaceURI the URI to check, or null for no default namespace
+     * @return true if the URI is the default namespace in scope
      */
     public boolean isDefaultNamespace(String namespaceURI) {
-        return namespaceURI.equals(this.lookupNamespaceURI(null));
+        return parent.isDefaultNamespace(namespaceURI);
     }
 
 
