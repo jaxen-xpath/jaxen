@@ -49,7 +49,16 @@ import org.jaxen.Navigator;
 import org.jaxen.function.StringFunction;
 
 /**
- * Implements the XSLT document() function
+ * The Jaxen extension function <code>document(url)</code> loads an XML document.
+ * It converts its single argument to a string using the XPath <code>string()</code>
+ * function, passes that string unchanged to the context navigator's
+ * {@link Navigator#getDocument(String)} method, and returns the result.
+ *
+ * <p>Use an absolute URL. Jaxen does not resolve relative URLs against the
+ * base URI of the context node. Resolution depends on the navigator's
+ * <code>getDocument</code> method. Most navigators resolve relative URLs
+ * against the current working directory, so the same relative URL can
+ * identify different documents depending on where the application starts.</p>
  *
  *  @author <a href="mailto:jstrachan@apache.org">James Strachan</a>
  */
