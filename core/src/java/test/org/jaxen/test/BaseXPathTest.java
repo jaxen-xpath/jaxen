@@ -300,6 +300,43 @@ public class BaseXPathTest extends TestCase {
     }    
     
     
+    public void testFollowingAxisFromAttribute() throws JaxenException {
+        Element root = doc.createElementNS("", "root");
+        doc.appendChild(root);
+        Element before = doc.createElementNS("", "before");
+        root.appendChild(before);
+        Element parent = doc.createElementNS("", "parent");
+        parent.setAttributeNS("", "id", "p");
+        root.appendChild(parent);
+        Element child = doc.createElementNS("", "child");
+        parent.appendChild(child);
+        Element after = doc.createElementNS("", "after");
+        root.appendChild(after);
+
+        List<?> result = new DOMXPath("/root/parent/@id/following::*").selectNodes(doc);
+        assertEquals(2, result.size());
+        assertEquals(child, result.get(0));
+        assertEquals(after, result.get(1));
+    }
+
+
+    public void testPrecedingAxisFromAttribute() throws JaxenException {
+        Element root = doc.createElementNS("", "root");
+        doc.appendChild(root);
+        Element before = doc.createElementNS("", "before");
+        root.appendChild(before);
+        Element parent = doc.createElementNS("", "parent");
+        parent.setAttributeNS("", "id", "p");
+        root.appendChild(parent);
+        Element child = doc.createElementNS("", "child");
+        parent.appendChild(child);
+
+        List<?> result = new DOMXPath("/root/parent/@id/preceding::*").selectNodes(doc);
+        assertEquals(1, result.size());
+        assertEquals(before, result.get(0));
+    }
+
+
     public void testPrecedingAxisWithPositionalPredicate() throws JaxenException {
         
         BaseXPath xpath = new DOMXPath("preceding::*[1]");

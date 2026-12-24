@@ -277,8 +277,8 @@ public class DocumentNavigator extends DefaultNavigator
                     if (node == null) {
                         return null;
                     }
-                    else if (isNamespace(node)) {
-                        Node owner = node.getParentNode();
+                    else if (isAttribute(node) || isNamespace(node)) {
+                        Node owner = (Node) getParentNode(node);
                         Node child = owner == null ? null : owner.getFirstChild();
                         return child == null ? getFirstNode(owner) : child;
                     }

@@ -1555,6 +1555,36 @@ public abstract class XPathTestBase extends TestCase
         }
     }
 
+    public void testFollowingAxisFromAttribute() throws JaxenException
+    {
+        Object document = getNavigator().getDocument("../core/xml/testNamespaces.xml");
+        String attribute = "/Template/Application2/@version";
+        // the children of the element come after its attributes
+        assertCountXPath(3, document, attribute + "/following::*");
+        assertValueOfXPath("insertText", document, "local-name(" + attribute + "/following::*[1])");
+        assertCountXPath(7, document, "/Template/Application1/@version/following::*");
+    }
+
+    public void testPrecedingAxisFromAttribute() throws JaxenException
+    {
+        Object document = getNavigator().getDocument("../core/xml/testNamespaces.xml");
+        String attribute = "/Template/Application2/@version";
+        assertCountXPath(4, document, attribute + "/preceding::*");
+        assertValueOfXPath("Name", document, "local-name(" + attribute + "/preceding::*[1])");
+    }
+
+    public void testFollowingSiblingAxisFromAttribute() throws JaxenException
+    {
+        Object document = getNavigator().getDocument("../core/xml/testNamespaces.xml");
+        assertCountXPath(0, document, "/Template/Application2/@version/following-sibling::node()");
+    }
+
+    public void testPrecedingSiblingAxisFromAttribute() throws JaxenException
+    {
+        Object document = getNavigator().getDocument("../core/xml/testNamespaces.xml");
+        assertCountXPath(0, document, "/Template/Application2/@version/preceding-sibling::node()");
+    }
+
     /** 
      * namespace nodes can also be used as context nodes
      */
