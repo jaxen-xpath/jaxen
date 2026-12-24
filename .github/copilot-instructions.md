@@ -8,7 +8,7 @@ Always reference these instructions first and fallback to search or bash command
 
 ### Build and Test Requirements
 - **Maven**: 3.6.3 or later (enforced by build)
-- **Java**: Use JDK 8 (as in CI) or JDK 17 to compile for Java 7.
+- **Java**: Use JDK 8 (as in CI) to compile for Java 7.
 - **Internet**: Required for Maven dependencies and JavaDoc generation
 
 ### Essential Build Commands with Timing
