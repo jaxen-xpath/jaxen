@@ -671,7 +671,7 @@ public class NamespaceNode implements Node
      * @return true if the URI is the default namespace in scope
      */
     public boolean isDefaultNamespace(String namespaceURI) {
-        return parent.isDefaultNamespace(namespaceURI);
+        return namespaceURI.equals(this.lookupNamespaceURI(null));
     }
 
 

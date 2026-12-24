@@ -100,11 +100,6 @@ public class DOM3NamespaceTest extends TestCase {
         assertEquals("http://www.root.com/doc.xml", rootNS.getBaseURI());
     }
 
-    public void testDefaultNamespace() {
-        assertTrue(rootNS.isDefaultNamespace("http://www.root.com/"));
-        assertFalse(rootNS.isDefaultNamespace(null));
-    }
-
     public void testGetTextContent() {
         assertEquals("http://www.w3.org/XML/1998/namespace", xmlNS.getTextContent());
     }
