@@ -61,7 +61,7 @@ jaxen/                          # Root directory
 
 ### Always Run These Before Committing
 ```bash
-# Optional example for matching the CI compiler
+# Set Java 8 environment first
 export JAVA_HOME=/usr/lib/jvm/temurin-8-jdk-amd64
 
 # 1. Clean build with tests - takes ~10 seconds total, NEVER CANCEL
@@ -132,7 +132,7 @@ Key packages to understand:
 
 ### Debugging Failed Tests
 ```bash
-# Optional example for matching the CI compiler
+# Set Java 8 environment first
 export JAVA_HOME=/usr/lib/jvm/temurin-8-jdk-amd64
 
 # Run specific test class
@@ -146,7 +146,7 @@ mvn test -X
 
 ### Common Build Issues
 1. **"Source option 7 is no longer supported"**
-   - Set `JAVA_HOME` to JDK 8 or 17 and confirm the compiler JDK with `mvn -version`.
+   - Set `JAVA_HOME` to JDK 8 and confirm the compiler JDK with `mvn -version`.
 
 2. **JavaDoc generation fails**
    - Solution: Add `-Dmaven.javadoc.skip=true` to skip JavaDoc generation
