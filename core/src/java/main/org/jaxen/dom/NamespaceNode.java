@@ -588,7 +588,7 @@ public class NamespaceNode implements Node
     ////////////////////////////////////////////////////////////////////
 
     /**
-     * @return the parent node's base URI, or null if unavailable
+     * @return the base URI of the document containing this node
      */
     public String getBaseURI() {
         return parent.getBaseURI();
@@ -596,7 +596,7 @@ public class NamespaceNode implements Node
 
 
     /**
-     * Compare relative position of this node to another nbode. (Always fails).
+     * Compare relative position of this node to another node. (Always fails).
      * This method is included solely for compatibility with the superclass.
      * 
      * @param other the node to compare to
