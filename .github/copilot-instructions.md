@@ -1,6 +1,6 @@
 # Jaxen XPath Engine for Java
 
-Jaxen is an open source XPath 1.0 library written in Java. It is adaptable to many different object models, including DOM, XOM, dom4j, and JDOM. This is a multi-module Maven project targeting Java 1.5+ compatibility.
+Jaxen is an open source XPath 1.0 library written in Java. It is adaptable to many different object models, including DOM, XOM, dom4j, and JDOM. This is a multi-module Maven project targeting Java 7+ compatibility.
 
 Always reference these instructions first and fallback to search or bash commands only when you encounter unexpected information that does not match the info here.
 
@@ -8,7 +8,7 @@ Always reference these instructions first and fallback to search or bash command
 
 ### Build and Test Requirements
 - **Maven**: 3.6.3 or later (enforced by build)
-- **Java**: JDK 8 required (Java 1.5 configured in pom.xml FAILS on modern JDKs)
+- **Java**: Use JDK 8 (as in CI) to compile for Java 7.
 - **Internet**: Required for Maven dependencies and JavaDoc generation
 
 ### Essential Build Commands with Timing
@@ -16,7 +16,7 @@ NEVER CANCEL builds or tests. All commands below include validated timing and re
 
 #### Basic Development Workflow
 ```bash
-# Set Java 8 environment (REQUIRED - modern JDK 17+ will fail)
+# Example for matching the CI compiler
 export JAVA_HOME=/usr/lib/jvm/temurin-8-jdk-amd64
 
 # Clean and compile - takes ~3 seconds
@@ -37,11 +37,8 @@ export JAVA_HOME=/usr/lib/jvm/temurin-8-jdk-amd64
 mvn clean package
 ```
 
-#### Critical Java Compatibility Issue
-The project pom.xml specifies Java 1.5 source/target, but modern JDKs (17+) no longer support Java 1.5. You MUST use Java 8:
-- **REQUIRED**: `export JAVA_HOME=/usr/lib/jvm/temurin-8-jdk-amd64` (or your Java 8 path)
-- Without Java 8, builds will fail with "Source option 5 is no longer supported"
-- Command-line compiler overrides do NOT work due to explicit pom.xml configuration
+#### Java compatibility
+The parent POM sets the source and target levels to 1.7. Animal Sniffer checks for use of APIs introduced after Java 7.
 
 ### Project Structure
 ```
@@ -148,10 +145,9 @@ mvn test -X
 ## Build Analysis and Troubleshooting
 
 ### Common Build Issues
-1. **"Source option 5 is no longer supported"**
-   - Solution: Set `export JAVA_HOME=/usr/lib/jvm/temurin-8-jdk-amd64` (or your Java 8 path)
-   - Command-line properties don't work due to explicit pom.xml configuration
-   
+1. **"Source option 7 is no longer supported"**
+   - Set `JAVA_HOME` to JDK 8 and confirm the compiler JDK with `mvn -version`.
+
 2. **JavaDoc generation fails**
    - Solution: Add `-Dmaven.javadoc.skip=true` to skip JavaDoc generation
    - Cause: Network access issues to Oracle documentation URLs

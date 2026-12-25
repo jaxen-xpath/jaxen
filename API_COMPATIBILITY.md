@@ -6,16 +6,16 @@ Jaxen includes comprehensive API compatibility checking using two complementary 
 
 Jaxen's API compatibility checking provides three main functions:
 
-1. **Java API Compatibility**: Ensures the code only uses APIs available in the target Java version (Java 1.5 for Jaxen)
+1. **Java API Compatibility**: Ensures the code only uses APIs available in the target Java version (Java 7 for Jaxen)
 2. **Jaxen Public API Protection**: Detects breaking changes to jaxen's own public API compared to the latest release
 3. **Build Failure on Violations**: Breaks the build when any API compatibility issues are detected
 
 ## Tools Used
 
 ### 1. Animal Sniffer Plugin
-- **Purpose**: Checks for usage of Java APIs not available in Java 1.5
+- **Purpose**: Checks for usage of Java APIs not available in Java 7
 - **When it runs**: During `process-classes` and `test` phases
-- **What it catches**: Accidental use of newer Java APIs (e.g., `java.nio.file.Path`)
+- **What it catches**: Accidental use of newer Java APIs (e.g., `java.time.LocalDate`)
 
 ### 2. Japicmp Plugin  
 - **Purpose**: Detects changes to jaxen's own public API
@@ -27,7 +27,7 @@ Jaxen's API compatibility checking provides three main functions:
 The plugins are automatically executed during the build process:
 
 ### Animal Sniffer Plugin
-- **During `process-classes` phase**: Checks all compiled classes against the Java 1.5 API signature
+- **During `process-classes` phase**: Checks all compiled classes against the Java 7 API signature
 - **During `test` phase**: Performs additional API compatibility checks on the core module
 
 ### Japicmp Plugin
@@ -40,11 +40,11 @@ The plugins are automatically executed during the build process:
 If you accidentally use a newer Java API, the build will fail with an error like:
 
 ```
-[ERROR] /path/to/file.java: Field someField: Undefined reference: java.nio.file.Path
+[ERROR] /path/to/file.java: Field someField: Undefined reference: java.time.LocalDate
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD FAILURE
 [INFO] ------------------------------------------------------------------------
-[ERROR] Failed to execute goal org.codehaus.mojo:animal-sniffer-maven-plugin:1.23:check (check-java-1.5-api) on project jaxen: Signature errors found.
+[ERROR] Failed to execute goal org.codehaus.mojo:animal-sniffer-maven-plugin:1.30.0:check (check-java-1.7-api) on project jaxen: Signature errors found.
 ```
 
 ### Jaxen API Change (Japicmp)
@@ -69,17 +69,17 @@ The Animal Sniffer plugin is configured in the parent `pom.xml` for all modules 
 <plugin>
   <groupId>org.codehaus.mojo</groupId>
   <artifactId>animal-sniffer-maven-plugin</artifactId>
-  <version>1.23</version>
+  <version>1.30.0</version>
   <configuration>
     <signature>
       <groupId>org.codehaus.mojo.signature</groupId>
-      <artifactId>java15</artifactId>
+      <artifactId>java17</artifactId>
       <version>1.0</version>
     </signature>
   </configuration>
   <executions>
     <execution>
-      <id>check-java-1.5-api</id>
+      <id>check-java-1.7-api</id>
       <phase>process-classes</phase>
       <goals>
         <goal>check</goal>
@@ -166,7 +166,7 @@ mvn clean verify
 
 1. **Prevents Java API Regressions**: Catches accidental use of newer Java APIs
 2. **Protects Jaxen's Public API**: Detects breaking changes to jaxen's own API
-3. **Maintains Compatibility**: Ensures Jaxen remains compatible with Java 1.5+ and existing client code
+3. **Maintains Compatibility**: Ensures Jaxen remains compatible with Java 7+ and existing client code
 4. **Automated Detection**: No manual review needed - violations are caught automatically
 5. **Clear Error Messages**: Provides specific information about which APIs are problematic
 

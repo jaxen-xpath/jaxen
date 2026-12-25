@@ -87,11 +87,6 @@
               <goal>check</goal>
             </goals>
             <configuration>
-              <signature>
-                <groupId>org.codehaus.mojo.signature</groupId>
-                <artifactId>java15</artifactId>
-                <version>1.0</version>
-              </signature>
               <ignores>
                 <!-- Allow internal packages to use newer APIs if needed -->
                 <ignore>org.jaxen.saxpath.base.*</ignore>

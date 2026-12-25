@@ -10,6 +10,10 @@
     
     <section name="Change History">
 
+      <section name="Unreleased">
+        <p>Jaxen now requires Java 7 or later. Applications running on Java 5 or 6 can continue to use Jaxen 2.1.0.</p>
+      </section>
+
       <section name="Jaxen 2.1.0">
 
         <p>Version 2.1.0 improves the handling and reporting of stack overflows

@@ -28,8 +28,8 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <project.build.outputTimestamp>2026-12-01T14:49:09Z</project.build.outputTimestamp>
     <project.javadoc.version>3.12.0</project.javadoc.version>
-    <maven.compiler.source>1.5</maven.compiler.source>
-    <maven.compiler.target>1.5</maven.compiler.target>
+    <maven.compiler.source>1.7</maven.compiler.source>
+    <maven.compiler.target>1.7</maven.compiler.target>
   </properties>
 
   <modules>
@@ -208,8 +208,6 @@
         <configuration>
           <debug>true</debug>
           <showDeprecation>true</showDeprecation>
-          <source>1.5</source>
-          <target>1.5</target>
           <compilerArgs>
             <arg>-Xlint:-options</arg>
           </compilerArgs>
@@ -277,7 +275,7 @@
           <bottom>Copyright {inceptionYear}&#x2013;{currentYear} {organizationName}. All rights reserved.</bottom>
           <excludePackageNames>org.jaxen.saxpath.base,org.jaxen.saxpath.helpers,org.jaxen.pattern,org.jaxen.jdom,org.jaxen.xom,org.jaxen.dom4j</excludePackageNames>
           <links>
-            <link>https://docs.oracle.com/javase/1.5.0/docs/api/</link>
+            <link>https://docs.oracle.com/javase/7/docs/api/</link>
           </links>
           <docencoding>UTF-8</docencoding>
           <tags>
@@ -350,13 +348,13 @@
         <configuration>
           <signature>
             <groupId>org.codehaus.mojo.signature</groupId>
-            <artifactId>java15</artifactId>
+            <artifactId>java17</artifactId>
             <version>1.0</version>
           </signature>
         </configuration>
         <executions>
           <execution>
-            <id>check-java-1.5-api</id>
+            <id>check-java-1.7-api</id>
             <phase>process-classes</phase>
             <goals>
               <goal>check</goal>
@@ -404,7 +402,7 @@
           <bottom>Copyright {inceptionYear}&#x2013;{currentYear} {organizationName}. All rights reserved.</bottom>
           <excludePackageNames>org.jaxen.saxpath.base,org.jaxen.saxpath.helpers,org.jaxen.pattern,org.jaxen.jdom,org.jaxen.xom,org.jaxen.dom4j</excludePackageNames>
           <links>
-            <link>https://docs.oracle.com/javase/1.5.0/docs/api/</link>
+            <link>https://docs.oracle.com/javase/7/docs/api/</link>
           </links>
           <docencoding>UTF-8</docencoding>
           <tags>
@@ -428,7 +426,7 @@
         <version>3.28.0</version>
         <configuration>
           <sourceEncoding>utf-8</sourceEncoding>
-          <targetJdk>1.5</targetJdk>
+          <targetJdk>${maven.compiler.source}</targetJdk>
         </configuration>
       </plugin> 
       <plugin>
