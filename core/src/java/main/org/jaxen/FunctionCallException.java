@@ -44,7 +44,7 @@ package org.jaxen;
  * Thrown if an exception occurs during the evaluation of a function.
  * This exception may include a root exception--for instance an
  * <code>IOException</code> if the real problem was failure to
- * load an XML document via the XSLT <code>document()</code> function.
+ * load an XML document via the <code>document()</code> function.
  *
  * @author bob mcwhirter (bob @ werken.com)
  * @author <a href="mailto:jstrachan@apache.org">James Strachan</a>
