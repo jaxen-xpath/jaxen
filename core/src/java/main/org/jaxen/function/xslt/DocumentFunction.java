@@ -51,8 +51,13 @@ import org.jaxen.function.StringFunction;
 /**
  * The Jaxen extension function <code>document(url)</code> loads an XML document.
  * It converts its single argument to a string using the XPath <code>string()</code>
- * function, passes that string unchanged to the context navigator's
- * {@link Navigator#getDocument(String)} method, and returns the result.
+ * function and passes that string unchanged to the context navigator's
+ * {@link Navigator#getDocument(String)} method.
+ * On success, the function returns the parsed document node in the navigator's
+ * object model (for example, an <code>org.w3c.dom.Document</code> for DOM).
+ * When the entire XPath expression is <code>document(url)</code>,
+ * <code>XPath.evaluate()</code> returns a node-set represented by a list
+ * containing that one document node.
  *
  * <p>Use an absolute URL. Relative URL resolution depends on the navigator's
  * <code>getDocument</code> method. Most navigators resolve relative URLs
