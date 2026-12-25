@@ -101,6 +101,18 @@ public class DOM3NamespaceTest extends TestCase {
         assertFalse(ns.isDefaultNamespace("http://www.root.com/"));
     }
 
+    public void testParentNamespaceLookups() {
+        assertEquals("http://www.root.com/", xmlNS.lookupNamespaceURI(null));
+        rootNS.getOwnerDocument().getDocumentElement().setAttributeNS(
+                "http://www.w3.org/2000/xmlns/", "xmlns:pre", "http://www.example.org/");
+        assertEquals("pre", xmlNS.lookupPrefix("http://www.example.org/"));
+    }
+
+    public void testBaseURI() {
+        rootNS.getOwnerDocument().setDocumentURI("http://www.root.com/doc.xml");
+        assertEquals("http://www.root.com/doc.xml", rootNS.getBaseURI());
+    }
+
     public void testGetTextContent() {
         assertEquals("http://www.w3.org/XML/1998/namespace", xmlNS.getTextContent());
     }
@@ -130,9 +142,24 @@ public class DOM3NamespaceTest extends TestCase {
         assertTrue(rootNS.isEqualNode(rootNS));
     }
     
+    public void testSameParentThroughDifferentDOMWrappers() {
+        final Node parent = rootNS.getParentNode();
+        Node wrapper = new EntityReferenceTransparencyTest.StubNode(Node.ELEMENT_NODE, "root") {
+            public boolean isSameNode(Node other) {
+                return parent.isSameNode(other);
+            }
+        };
+        NamespaceNode wrapped = new NamespaceNode(wrapper, rootNS.getNodeName(), rootNS.getNodeValue());
+        assertTrue(wrapped.isSameNode(rootNS));
+    }
+
     public void testIsSameNode() {
         assertFalse(rootNS.isSameNode(xmlNS));
         assertTrue(rootNS.isSameNode(rootNS));
+        NamespaceNode copy = new NamespaceNode(rootNS.getParentNode().cloneNode(true),
+                rootNS.getNodeName(), rootNS.getNodeValue());
+        assertTrue(rootNS.isEqualNode(copy));
+        assertFalse(rootNS.isSameNode(copy));
     }
 
     public void testSetAndGetUserData() {
