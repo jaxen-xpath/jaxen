@@ -43,6 +43,8 @@
 
 package org.jaxen.dom;
 
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 import java.util.HashMap;
 
 import org.w3c.dom.DOMException;
@@ -79,6 +81,10 @@ import org.w3c.dom.UserDataHandler;
  * the namespace node.</li>
  *
  * <li>The {@link #isSupported} method always returns false.</li>
+ *
+ * <li>The DOM3 methods sometimes throw UnsupportedOperationException.
+ *     They are required by the DOM Node interface.
+ *     Do not call or rely on them.</li>
  * </ol>
  *
  * <p>All attempts to modify a <code>NamespaceNode</code> will fail with a {@link
@@ -591,10 +597,22 @@ public class NamespaceNode implements Node
     ////////////////////////////////////////////////////////////////////
 
     /**
-     * @return the parent node's base URI, or null if unavailable
+     * Return the base URI of the document containing this node. 
+     * This only works in DOM 3.
+     *
+     * @return null
      */
     public String getBaseURI() {
-        return parent.getBaseURI();
+        Class<Node> clazz = Node.class;
+        try {
+            Class[] args = new Class[0];
+            Method getBaseURI = clazz.getMethod("getBaseURI", args);
+            String base = (String) getBaseURI.invoke(this.getParentNode(), (Object[]) args);
+            return base;
+        }
+        catch (Exception ex) {
+            return null;
+        }
     }
 
 
@@ -648,8 +666,37 @@ public class NamespaceNode implements Node
      * @return true if this object represents the same XPath namespace node
      *     as other; false otherwise
      */
-    public boolean isSameNode(Node other) {
-        return isEqualNode(other) && parent.isSameNode(other.getParentNode());
+    public boolean isSameNode(Node other)  {
+        boolean a = this.isEqualNode(other);
+        // a bit flaky (should really be 
+        // this.getParentNode().isEqual(other.getParentNode())
+        // but we want this to compile in Java 1.4 without problems
+        // Note that this will mess up code coverage since you can't cover both
+        // branches in the same VM
+        boolean b;
+        Node thisParent = this.getParentNode();
+        Node thatParent = other.getParentNode();
+        try {
+            Class<Node> clazz = Node.class;
+            Class[] args = {clazz};
+            Method isEqual = clazz.getMethod("isEqual", args);
+            Object[] args2 = new Object[1];
+            args2[0] = thatParent;
+            Boolean result = (Boolean) isEqual.invoke(thisParent, args2);
+            b = result.booleanValue();
+        }
+        catch (NoSuchMethodException ex) {
+            b = thisParent.equals(thatParent);
+        }
+        catch (InvocationTargetException ex) {
+            b = thisParent.equals(thatParent);
+        }
+        catch (IllegalAccessException ex) {
+            b = thisParent.equals(thatParent);
+        }
+        
+        return a && b;
+        
     }
 
 
@@ -660,15 +707,43 @@ public class NamespaceNode implements Node
      * @param namespaceURI the URI to find a prefix binding for
      *
      * @return a prefix matching this namespace URI
+     * @throws UnsupportedOperationException in DOM 2
      */
     public String lookupPrefix(String namespaceURI) {
-        return parent.lookupPrefix(namespaceURI);
+        // This could be fully implemented even in Java 1.4. See
+        // https://www.w3.org/TR/2004/REC-DOM-Level-3-Core-20040407/namespaces-algorithms.html#lookupNamespaceURIAlgo
+        // It hardly seems worth the effort though.
+        
+        try {
+            Class<Node> clazz = Node.class;
+            Class[] argTypes = {String.class};
+            Method lookupPrefix = clazz.getMethod("lookupPrefix", argTypes);
+            String[] args = {namespaceURI};
+            String result = (String) lookupPrefix.invoke(parent, (Object[]) args);
+            return result;
+        }
+        catch (NoSuchMethodException ex) {
+            throw new UnsupportedOperationException("Cannot lookup prefixes in DOM 2");
+        }
+        catch (InvocationTargetException ex) {
+            throw new UnsupportedOperationException("Cannot lookup prefixes in DOM 2");
+        }
+        catch (IllegalAccessException ex) {
+            throw new UnsupportedOperationException("Cannot lookup prefixes in DOM 2");
+        }
+        
     }
 
 
     /**
+     * Return true if the specified URI is the default namespace in
+     * scope (always fails). This method is included solely for 
+     * compatibility with the superclass.
+     * 
      * @param namespaceURI the URI to check
-     * @return true if the URI is the default namespace in scope
+     *
+     * @return never
+     * @throws UnsupportedOperationException always
      */
     public boolean isDefaultNamespace(String namespaceURI) {
         return namespaceURI.equals(this.lookupNamespaceURI(null));
@@ -682,9 +757,30 @@ public class NamespaceNode implements Node
      * @param prefix the prefix to search for
      *
      * @return the namespace URI mapped to this prefix
+     * @throws UnsupportedOperationException in DOM 2
      */
     public String lookupNamespaceURI(String prefix) {
-        return parent.lookupNamespaceURI(prefix);
+        // This could be fully implemented even in Java 1.4. See
+        // https://www.w3.org/TR/2004/REC-DOM-Level-3-Core-20040407/namespaces-algorithms.html#lookupNamespaceURIAlgo
+        // It hardly seems worth the effort though.
+        
+        try {
+            Class<Node> clazz = Node.class;
+            Class[] argTypes = {String.class};
+            Method lookupNamespaceURI = clazz.getMethod("lookupNamespaceURI", argTypes);
+            String[] args = {prefix};
+            String result = (String) lookupNamespaceURI.invoke(parent, (Object[]) args);
+            return result;
+        }
+        catch (NoSuchMethodException ex) {
+            throw new UnsupportedOperationException("Cannot lookup namespace URIs in DOM 2");
+        }
+        catch (InvocationTargetException ex) {
+            throw new UnsupportedOperationException("Cannot lookup namespace URIs in DOM 2");
+        }
+        catch (IllegalAccessException ex) {
+            throw new UnsupportedOperationException("Cannot lookup namespace URIs in DOM 2");
+        }
     }
 
 
