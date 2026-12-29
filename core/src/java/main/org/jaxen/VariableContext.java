@@ -43,8 +43,14 @@ package org.jaxen;
 /**
  * Resolves variable bindings within an XPath expression.
  *
- * <p>Use <code>$name</code> or <code>$prefix:name</code> to refer to a
- * variable in an XPath expression. The Java value returned by
+ * <p>
+ * Variables within an XPath expression are denoted using
+ * notation such as <code>$varName</code> or
+ * <code>$nsPrefix:varName</code>, and may
+ * refer to a <code>Boolean</code>, <code>Double</code>, <code>String</code>,
+ * node-set (<code>List</code>), or individual XML node.
+ * </p>
+ * <p>The Java value returned by
  * {@link #getVariableValue} determines the variable's XPath 1.0 type.</p>
  *
  * <ul>
@@ -62,23 +68,16 @@ package org.jaxen;
  * to bind a one-node set for functions such as <code>count($book)</code>.</p>
  *
  * <p>XPath 1.0 has no integer type. All XPath numbers are double-precision
- * floating-point values. Bind numeric variables using only <code>double</code>
+ * floating-point values. Only bind numeric variables to <code>double</code>
  * (which Java boxes as <code>Double</code>) or <code>Double</code>.
  * For example, given <code>double n = 3;</code>, calling
  * <code>variables.setVariableValue("n", n)</code> binds a <code>Double</code>
  * and <code>$n + 1</code> evaluates to 4.</p>
  *
- * <p>Calling <code>variables.setVariableValue("n", 3)</code> directly
- * binds an <code>Integer</code>. Some expressions accept other
- * {@link Number} implementations. For example, <code>item[$n]</code>
- * selects the third item with either binding. With an <code>Integer</code>,
- * however, <code>item[position() = $n]</code> selects no items and
- * <code>$n + 1</code> evaluates to <code>NaN</code>.</p>
- *
  * <p>
- * A variable may validly be assigned the <code>null</code> value,
- * but an unbound variable (one that this context does not know about)
- * should cause an {@link UnresolvableException} to be thrown.
+ * A variable may be assigned the <code>null</code> value,
+ * but referencing an unbound variable (one that this context does not know about)
+ * causes an {@link UnresolvableException} to be thrown.
  * </p>
  *
  * <p>
