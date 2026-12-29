@@ -46,15 +46,13 @@ import java.util.Map;
 
 /**
  * Stores XPath variable bindings by namespace URI and local name.
- * Values are stored as supplied. See {@link VariableContext} for the
- * mapping between Java values and XPath types.
+ * See {@link VariableContext} for the mapping between Java values and XPath types.
  *
- * <p>For example, to bind <code>$n</code> in an expression such as
- * <code>$n + 1</code>, omit the dollar sign from the variable name
- * and use a <code>double</code> even for a whole number:</p>
+ * <p>For example, to bind <code>$n</code> to the value 3:</p>
  * <pre>
  * SimpleVariableContext variables = new SimpleVariableContext();
- * variables.setVariableValue("n", 3.0);
+ * double value = 3;
+ * variables.setVariableValue("n", value);
  * xpath.setVariableContext(variables);
  * </pre>
  *
