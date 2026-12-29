@@ -74,6 +74,13 @@ package org.jaxen;
  * <code>variables.setVariableValue("n", n)</code> binds a <code>Double</code>
  * and <code>$n + 1</code> evaluates to 4.</p>
  *
+ * <p>It is possible for different implementations of this interface to bind additional
+ * Java types to these basic XPath 1.0 types. For instance, it could also bind integers to
+ * doubles or application specific classes to lists of nodes. However, in all cases
+ * only these four types should be returned by <code>getVariableValue()</code>.
+ * A context must convert the input type to one of these four types before returning it.
+ * </p>
+ *
  * <p>
  * A variable may be assigned the <code>null</code> value,
  * but referencing an unbound variable (one that this context does not know about)
@@ -98,25 +105,20 @@ public interface VariableContext
      *
      * <p>
      * It must not use the prefix parameter to select a variable,
-     * because a prefix could be bound to any namespace; the prefix parameter
-     * could be used in debugging output or other generated information.
+     * because a prefix could be bound to any namespace. The prefix parameter
+     * should only be used for debugging output or other generated information.
      * The prefix may otherwise be ignored.
      * </p>
      *
-     * @param namespaceURI  the namespace URI to which the prefix parameter
-     *                       is bound in the XPath expression. If the variable
-     *                       reference expression had no prefix, the namespace
-     *                       URI is <code>null</code>.
-     * @param prefix        the prefix that was used in the variable reference
-     *                       expression; this value is ignored and has no effect
-     * @param localName     the local name of the variable-reference
-     *                       expression. If there is no prefix, then this is
-     *                       the whole name of the variable.
-     * @return  the variable's value (which can be <code>null</code>)
-     * @throws UnresolvableException  when the variable cannot be resolved
+     * @param namespaceURI the namespace URI to which the prefix parameter
+     *     is bound in the XPath expression. If the variable reference expression has no prefix,
+     *     the namespace URI is <code>null</code>.
+     * @param prefix the prefix used in the variable reference expression. This value is ignored and has no effect.
+     * @param localName the local name of the variable-reference expression. If there is no prefix, then this is
+     *     the whole name of the variable.
+     * @return the variable's value as a String, Double, Boolean, or List of nodes. This can be <code>null</code>.
+     * @throws UnresolvableException when the variable cannot be resolved
      */
-    Object getVariableValue( String namespaceURI,
-                                    String prefix,
-                                    String localName )
+    Object getVariableValue(String namespaceURI, String prefix, String localName)
         throws UnresolvableException;
 }
