@@ -76,9 +76,15 @@ package org.jaxen;
  *
  * <p>It is possible for different implementations of this interface to bind additional
  * Java types to these basic XPath 1.0 types. For instance, it could also bind integers to
- * doubles or application specific classes to lists of nodes. However, in all cases
+ * doubles or application specific classes to lists of nodes. However, in normal usage
  * only these four types should be returned by <code>getVariableValue()</code>.
- * A context must convert the input type to one of these four types before returning it.
+ * A context should convert the input type to one of these four types before returning it.
+ * </p>
+ *
+ * <p>It is possible to return arbitrary object types from <code>getVariableValue()</code> but
+ * such a type is only consumable by an extension function that is built to expect it.
+ * Using a non-standard type anywhere other than a custom extension function
+ * will lead to an exception at runtime when the variable is evaluated. 
  * </p>
  *
  * <p>
