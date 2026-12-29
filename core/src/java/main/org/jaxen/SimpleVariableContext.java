@@ -45,13 +45,16 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Simple default implementation for <code>VariableContext</code>.
+ * Stores XPath variable bindings by namespace URI and local name.
+ * See {@link VariableContext} for the mapping between Java values and XPath types.
  *
- * <p>
- * This is a simple table-based key-lookup implementation
- * for <code>VariableContext</code> which can be programmatically
- * extended by setting additional variables.
- * </p>
+ * <p>For example, to bind <code>$n</code> to the value 3:</p>
+ * <pre>
+ * SimpleVariableContext variables = new SimpleVariableContext();
+ * double value = 3;
+ * variables.setVariableValue("n", value);
+ * xpath.setVariableContext(variables);
+ * </pre>
  *
  * @author <a href="mailto:bob@werken.com">bob mcwhirter</a>
  */
@@ -90,7 +93,7 @@ public class SimpleVariableContext implements VariableContext, Serializable
      *
      * @param namespaceURI the namespace URI of the variable
      * @param localName the local name of the variable
-     * @param value the value to be bound to the variable
+     * @param value the Java value to bind to the variable
      */
     public void setVariableValue( String namespaceURI,
                                   String localName,
@@ -111,7 +114,7 @@ public class SimpleVariableContext implements VariableContext, Serializable
      * </p>
      *
      * @param localName the local name of the variable
-     * @param value the value to be bound to the variable
+     * @param value the Java value to bind to the variable
      */
     public void setVariableValue( String localName,
                                   Object value )

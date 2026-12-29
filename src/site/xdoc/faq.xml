@@ -127,6 +127,26 @@
       </p>
     </section>
 
+    <section name="How do I bind Java values to XPath variables?">
+      <p>Use a dollar sign in the XPath expression and omit it when binding
+      the variable. For example, to select books that cost less than 20:</p>
+      <source>XPath xpath = new DOMXPath("/catalog/book[price &lt; $limit]");
+SimpleVariableContext variables = new SimpleVariableContext();
+variables.setVariableValue("limit", (double) 20);
+xpath.setVariableContext(variables);
+List books = xpath.selectNodes(document);</source>
+      <p>XPath 1.0 has no integer type. Only <code>double</code> and
+      <code>Double</code> are XPath numbers. 
+      If you have an <code>int</code> variable, cast it to <code>double</code>
+      before binding it. For other <code>Number</code> objects, call
+      <code>doubleValue()</code>.</p>
+      <p>A Java <code>String</code> binds an XPath string and a
+      <code>Boolean</code> binds an XPath boolean. For a node-set, pass a
+      <code>List</code> of nodes from the same object model as the XPath
+      expression. For example, use <code>Collections.singletonList(book)</code>
+      for a node-set containing just one DOM element.</p>
+    </section>
+
     <section name="How do I write a query for namespace qualified elements/attributes in Jaxen?">
       <p>
       The XPath expression that selects elements or attributes in a namespace 
