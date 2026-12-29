@@ -93,7 +93,7 @@ public class SimpleVariableContext implements VariableContext, Serializable
      *
      * @param namespaceURI the namespace URI of the variable
      * @param localName the local name of the variable
-     * @param value the Java value described by {@link VariableContext}
+     * @param value the Java value to bind to the variable
      */
     public void setVariableValue( String namespaceURI,
                                   String localName,
