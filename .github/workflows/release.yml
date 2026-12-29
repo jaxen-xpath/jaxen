@@ -132,10 +132,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-           # Generate release notes starting from the latest published GitHub release.
-           PREV_TAG=$(gh api 'repos/{owner}/{repo}/releases/latest' --jq .tag_name)
-           : "${PREV_TAG:?Could not determine the latest published release tag}"
-           gh release create "v${{ inputs.releaseVersion }}" \
+          # Generate release notes starting from the latest published GitHub release.
+          PREV_TAG=$(gh api 'repos/{owner}/{repo}/releases/latest' --jq .tag_name)
+          : "${PREV_TAG:?Could not determine the latest published release tag}"
+          gh release create "v${{ inputs.releaseVersion }}" \
             "core/target/jaxen-${{ inputs.releaseVersion }}-src.zip" \
             "core/target/jaxen-${{ inputs.releaseVersion }}-src.tar.gz" \
             "core/target/jaxen-${{ inputs.releaseVersion }}-src.tar.bz2" \
