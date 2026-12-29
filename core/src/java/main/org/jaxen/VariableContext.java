@@ -82,7 +82,7 @@ package org.jaxen;
  * </p>
  *
  * <p>It is possible to return arbitrary object types from <code>getVariableValue()</code> but
- * such a type would only be conumable by an extension function that was built to expect it.
+ * such a type is only consumable by an extension function that is built to expect it.
  * Using a non-standard type anywhere other than a custom extension function
  * will lead to an exception at runtime when the variable is evaluated. 
  * </p>
