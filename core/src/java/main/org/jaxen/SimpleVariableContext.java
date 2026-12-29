@@ -114,8 +114,7 @@ public class SimpleVariableContext implements VariableContext, Serializable
      * </p>
      *
      * @param localName the local name of the variable
-     * @param value the Java value described by {@link VariableContext}.
-     *              Use only <code>double</code> or <code>Double</code> for numbers.
+     * @param value the Java value to bind to the variable
      */
     public void setVariableValue( String localName,
                                   Object value )
