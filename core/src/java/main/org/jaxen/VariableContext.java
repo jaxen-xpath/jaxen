@@ -43,20 +43,31 @@ package org.jaxen;
 /**
  * Resolves variable bindings within an XPath expression.
  *
- * <p>
- * Variables within an XPath expression are denoted using
- * notation such as <code>$varName</code> or
- * <code>$nsPrefix:varName</code>, and may
- * refer to a <code>Boolean</code>, <code>Double</code>, <code>String</code>,
- * node-set (<code>List</code>) or individual XML node.
- * </p>
+ * <p>Use <code>$name</code> or <code>$prefix:name</code> to refer to a
+ * variable in an XPath expression. The Java value returned by
+ * {@link #getVariableValue} determines the variable's XPath 1.0 type.</p>
  *
- * <p>
- * When a variable is bound to a node-set, the
- * actual Java object returned should be a <code>java.util.List</code>
- * containing XML nodes from the object-model (e.g. dom4j, JDOM, DOM, etc.)
- * being used with the XPath.
- * </p>
+ * <ul>
+ * <li>{@link String} represents an XPath string, even when the text
+ * consists entirely of digits.</li>
+ * <li>{@link Boolean} represents an XPath boolean.</li>
+ * <li>{@link Double} represents an XPath number.</li>
+ * <li>A {@link java.util.List} of nodes represents an XPath node-set.
+ * Use nodes from the object model of the XPath expression, such as DOM
+ * nodes for a DOM XPath. An empty list represents an empty node-set.</li>
+ * </ul>
+ *
+ * <p>A single XML node can also serve as the starting point of a path
+ * such as <code>$book/title</code>. Use {@link java.util.Collections#singletonList}
+ * to bind a one-node set for functions such as <code>count($book)</code>.</p>
+ *
+ * <p>XPath 1.0 has no integer type. All XPath numbers are double-precision
+ * floating-point values. Bind numeric variables using only <code>double</code>
+ * (which Java boxes as <code>Double</code>) or <code>Double</code>.
+ * Jaxen does not automatically convert other {@link Number} objects to
+ * <code>Double</code>. For example, passing <code>3</code> binds an
+ * <code>Integer</code>, so arithmetic such as <code>$n + 1</code> can
+ * produce <code>NaN</code>. Pass <code>3.0</code> instead.</p>
  *
  * <p>
  * A variable may validly be assigned the <code>null</code> value,
