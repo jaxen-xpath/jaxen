@@ -87,10 +87,6 @@ package org.jaxen;
  * causes an {@link UnresolvableException} to be thrown.
  * </p>
  *
- * <p>
- * Implementations of this interface should implement <code>Serializable</code>.
- * </p>
- *
  * @author <a href="mailto:bob@werken.com">bob mcwhirter</a>
  * @author <a href="mailto:jstrachan@apache.org">James Strachan</a>
  * @see SimpleVariableContext
