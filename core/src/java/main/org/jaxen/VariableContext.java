@@ -64,10 +64,16 @@ package org.jaxen;
  * <p>XPath 1.0 has no integer type. All XPath numbers are double-precision
  * floating-point values. Bind numeric variables using only <code>double</code>
  * (which Java boxes as <code>Double</code>) or <code>Double</code>.
- * Jaxen does not automatically convert other {@link Number} objects to
- * <code>Double</code>. For example, passing <code>3</code> binds an
- * <code>Integer</code>, so arithmetic such as <code>$n + 1</code> can
- * produce <code>NaN</code>. Pass <code>3.0</code> instead.</p>
+ * For example, given <code>double n = 3;</code>, calling
+ * <code>variables.setVariableValue("n", n)</code> binds a <code>Double</code>
+ * and <code>$n + 1</code> evaluates to 4.</p>
+ *
+ * <p>Calling <code>variables.setVariableValue("n", 3)</code> directly
+ * binds an <code>Integer</code>. Some expressions accept other
+ * {@link Number} implementations. For example, <code>item[$n]</code>
+ * selects the third item with either binding. With an <code>Integer</code>,
+ * however, <code>item[position() = $n]</code> selects no items and
+ * <code>$n + 1</code> evaluates to <code>NaN</code>.</p>
  *
  * <p>
  * A variable may validly be assigned the <code>null</code> value,

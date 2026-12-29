@@ -136,8 +136,11 @@ variables.setVariableValue("limit", 20.0);
 xpath.setVariableContext(variables);
 List books = xpath.selectNodes(document);</source>
       <p>XPath 1.0 has no integer type. Use only <code>double</code> or
-      <code>Double</code> for XPath numbers. Java boxes <code>20.0</code> as
-      a <code>Double</code> and <code>20</code> as an <code>Integer</code>.
+      <code>Double</code> for XPath numbers. You can also write
+      <code>double limit = 20;</code> and pass <code>limit</code> to
+      <code>setVariableValue</code>. Java boxes it as a <code>Double</code>.
+      Passing the literal <code>20</code> directly binds an <code>Integer</code>,
+      which causes the price comparison above to fail.
       If you have an <code>int</code> variable, cast it to <code>double</code>
       before binding it. For other <code>Number</code> objects, call
       <code>doubleValue()</code>.</p>
