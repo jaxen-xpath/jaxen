@@ -153,11 +153,9 @@ public class DefaultFilterExpr extends DefaultExpr implements FilterExpr, Predic
     {
         Object results = getExpr().evaluate( context );
         
-        if ( results instanceof List )
+        if (!getPredicates().isEmpty())
         {
-            List newresults = getPredicateSet().evaluatePredicates( (List) results,
-                                    context.getContextSupport() );
-        results = newresults;
+            return getPredicateSet().evaluatePredicates(asNodeSet(results), context.getContextSupport());
         }
 
         return results;

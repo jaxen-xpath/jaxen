@@ -127,8 +127,10 @@ class DefaultPathExpr extends DefaultExpr implements PathExpr {
         Context pathContext = null;
         if (getFilterExpr() != null) {
             results = getFilterExpr().evaluate(context);
-            pathContext = new Context(context.getContextSupport());
-            pathContext.setNodeSet(convertToList(results));
+            if (getLocationPath() != null) {
+                pathContext = new Context(context.getContextSupport());
+                pathContext.setNodeSet(asNodeSet(results));
+            }
         }
         if (getLocationPath() != null) {
             return getLocationPath().evaluate(pathContext);

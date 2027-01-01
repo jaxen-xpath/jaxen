@@ -778,6 +778,29 @@ public class BaseXPathTest extends TestCase {
         
     }    
        
+    public void testPathsRequireNodeSets() throws JaxenException {
+        assertNodeSetRequired("true()/self::node()");
+        assertNodeSetRequired("string(.)//x");
+        assertNodeSetRequired("(42)/x");
+    }
+
+    public void testPredicatesRequireNodeSets() throws JaxenException {
+        assertNodeSetRequired("true()[1]");
+        assertNodeSetRequired("string(.)[1]");
+        assertNodeSetRequired("(42)[1]");
+    }
+
+    private void assertNodeSetRequired(String expression) throws JaxenException {
+        DOMXPath xpath = new DOMXPath(expression);
+        try {
+            xpath.evaluate(doc);
+            fail("Accepted scalar operand in " + expression);
+        }
+        catch (JaxenException expected) {
+            assertNotNull(expected.getMessage());
+        }
+    }
+
     public void testUnionOfNodesWithNonNodes() throws JaxenException {
         
         BaseXPath xpath = new DOMXPath("count(//*) | //x ");
