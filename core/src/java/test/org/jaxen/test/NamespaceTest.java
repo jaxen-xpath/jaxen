@@ -69,6 +69,27 @@ public class NamespaceTest extends TestCase {
         
     }     
     
+    public void testUndeclarationAndPrefixShadowing() throws JaxenException {
+        String xmlns = "http://www.w3.org/2000/xmlns/";
+        Element root = doc.createElementNS("urn:root", "root");
+        doc.appendChild(root);
+        root.setAttributeNS(xmlns, "xmlns", "urn:root");
+        root.setAttributeNS(xmlns, "xmlns:p", "urn:outer");
+        Element child = doc.createElementNS(null, "child");
+        root.appendChild(child);
+        child.setAttributeNS(xmlns, "xmlns", "");
+        child.setAttributeNS(xmlns, "xmlns:p", "urn:inner");
+
+        XPath defaultUri = new DOMXPath("namespace::*[name() = '']");
+        assertEquals(1, defaultUri.selectNodes(root).size());
+        assertEquals("urn:root", defaultUri.stringValueOf(root));
+        assertTrue(defaultUri.selectNodes(child).isEmpty());
+        XPath prefix = new DOMXPath("namespace::p");
+        assertEquals("urn:outer", prefix.stringValueOf(root));
+        assertEquals("urn:inner", prefix.stringValueOf(child));
+        assertTrue(new DOMXPath("@*").selectNodes(child).isEmpty());
+    }
+
     public void testMultipleNamespaceAxis() throws JaxenException {
         
         Element root = doc.createElement("root");

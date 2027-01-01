@@ -373,6 +373,8 @@ public class DocumentNavigator extends DefaultNavigator
                 String myNamespace = n.getNamespaceURI();
                 if (myNamespace != null && ! "".equals(myNamespace)) {
                     String myPrefix = n.getPrefix();
+                    // DOM uses null for an unprefixed element, while xmlns uses the empty key.
+                    if (myPrefix == null) myPrefix = "";
                     if (!nsMap.containsKey(myPrefix)) {
                         NamespaceNode ns = new NamespaceNode((Node) contextNode, myPrefix, myNamespace);
                         nsMap.put(myPrefix, ns);
