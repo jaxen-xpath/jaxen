@@ -228,4 +228,19 @@ public class StringTest extends TestCase {
         String result = (String) xpath.evaluate(doc);
         assertEquals("value", result);
     }
+
+    public void testTinyNumbersRetainSignificantDigits() throws JaxenException {
+        String decimal = "0.00000000000000000000000000000000125";
+        assertEquals(decimal, new DOMXPath("string(" + decimal + ")").evaluate(doc));
+        String smallest = StringFunction.evaluate(Double.valueOf(Double.MIN_VALUE), null);
+        assertTrue(smallest.startsWith("0."));
+        assertEquals(Double.MIN_VALUE, Double.parseDouble(smallest), 0.0);
+    }
+
+    public void testTinyNegativeNumberDoesNotBecomeNegativeZero() throws JaxenException {
+        String decimal = "-0.0000000000000000000000000000000000000001";
+        assertEquals(decimal, new DOMXPath("string(" + decimal + ")").evaluate(doc));
+        assertEquals(Double.valueOf(-1e-40),
+                new DOMXPath("number(string(" + decimal + "))").evaluate(doc));
+    }
 }
