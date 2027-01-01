@@ -182,7 +182,8 @@ public class StringFunction implements Function
         symbols.setNaN("NaN");
         symbols.setInfinity("Infinity");
         format.setGroupingUsed(false);
-        format.setMaximumFractionDigits(32);
+        // Allow 323 leading fractional zeros plus up to 17 significant digits.
+        format.setMaximumFractionDigits(340);
         format.setDecimalFormatSymbols(symbols);
     }
 
