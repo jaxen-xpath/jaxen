@@ -214,4 +214,16 @@ public class NumberTest extends TestCase {
         
     }
 
+    // XPath 1.0 sections 3.5 and 4.4
+    public void testDecimalPointWithDigitsOnOnlyOneSide() throws JaxenException {
+        assertEquals(Double.valueOf(-0.5), new DOMXPath("number(' \t-.5\r\n')").evaluate(doc));
+        assertEquals(Double.valueOf(12), new DOMXPath("number('12.')").evaluate(doc));
+    }
+
+    public void testInvalidDecimalStringsReturnNaN() throws JaxenException {
+        assertEquals(Double.NaN, new DOMXPath("number('-.')").evaluate(doc));
+        assertEquals(Double.NaN, new DOMXPath("number('- 1')").evaluate(doc));
+        assertEquals(Double.NaN, new DOMXPath("number('\u00A01')").evaluate(doc));
+        assertEquals(Double.NaN, new DOMXPath("number('\u0661')").evaluate(doc));
+    }
 }
