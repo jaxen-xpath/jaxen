@@ -87,11 +87,7 @@ class DefaultVariableReferenceExpr extends DefaultExpr implements VariableRefere
     public Object evaluate(Context context) throws UnresolvableException
     {
         String prefix = getPrefix();
-        String namespaceURI = null;
-        // default namespace is not used within XPath expressions
-        if (prefix != null && !"".equals(prefix)) {
-            namespaceURI = context.translateNamespacePrefixToUri( prefix );
-        }
+        String namespaceURI = resolvePrefix(context, prefix);
         
         return context.getVariableValue( namespaceURI,
                                          prefix,

@@ -78,6 +78,20 @@ public class VariableContextTest extends TestCase
     }
     
  
+    public void testUnknownVariablePrefixCannotMatchUnqualifiedBinding() throws JaxenException {
+        SimpleVariableContext variables = new SimpleVariableContext();
+        variables.setVariableValue("x", "plain");
+        DOMXPath xpath = new DOMXPath("$missing:x");
+        xpath.setVariableContext(variables);
+        try {
+            xpath.evaluate(doc);
+            fail("Resolved an unknown prefix to an unqualified variable");
+        }
+        catch (UnresolvableException expected) {
+            assertTrue(expected.getMessage().contains("missing"));
+        }
+    }
+
     public void testUnresolvableVariable() throws JaxenException {
         
         DOMXPath xpath = new DOMXPath("$a/root");
