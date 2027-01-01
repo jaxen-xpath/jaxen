@@ -1107,6 +1107,36 @@ public abstract class XPathTestBase extends TestCase
         }
     }
 
+    // XPath 1.0 sections 2.1 and 2.4. Both x elements must see all their siblings
+    // before the results of their steps are combined.
+    public void testLastPrecedingNodePerContext() throws JaxenException
+    {
+        assertSiblingStep("/p/node()[1]", "/p/x/preceding-sibling::node()[last()]");
+    }
+
+    public void testLastPrecedingTextPerContext() throws JaxenException
+    {
+        assertSiblingStep("/p/text()[1]", "/p/x/preceding-sibling::text()[position() = last()]");
+    }
+
+    public void testFirstFollowingCommentPerContext() throws JaxenException
+    {
+        assertSiblingStep("/p/comment()[position() > 1]", "/p/x/following-sibling::comment()[1]");
+    }
+
+    public void testFirstFollowingProcessingInstructionPerContext() throws JaxenException
+    {
+        assertSiblingStep("/p/processing-instruction()[position() > 1]",
+                "/p/x/following-sibling::processing-instruction('t')[1]");
+    }
+
+    private void assertSiblingStep(String expected, String step) throws JaxenException
+    {
+        Object document = getNavigator().getDocument("../core/xml/overlapping-siblings.xml");
+        assertEquals(step, createXPath(expected).selectNodes(document),
+                createXPath(step).selectNodes(document));
+    }
+
     public void testCorrectPredicateApplication() throws JaxenException
     {
         Navigator nav = getNavigator();
