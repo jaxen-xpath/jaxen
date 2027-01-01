@@ -124,9 +124,10 @@ public class RoundFunction implements Function
         {
             return Double.valueOf( -0.0d );
         }
-        if (Double.doubleToLongBits(value) == Double.doubleToLongBits(-0.0d))
+        // Preserve signed zero and integers too large for Math.round to return as a long.
+        if (value == Math.floor(value))
         {
-            return Double.valueOf( -0.0d );
+            return d;
         }
         return Double.valueOf( Math.round( value ) );
     }
