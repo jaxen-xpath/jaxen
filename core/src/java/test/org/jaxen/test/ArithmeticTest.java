@@ -49,6 +49,7 @@ import org.jaxen.JaxenException;
 import org.jaxen.XPath;
 import org.jaxen.dom.DOMXPath;
 import org.w3c.dom.Document;
+import org.w3c.dom.Element;
 
 /**
  * @author Elliotte Rusty Harold
@@ -63,7 +64,7 @@ public class ArithmeticTest extends TestCase {
         factory.setNamespaceAware(true);
         DocumentBuilder builder = factory.newDocumentBuilder();
         doc = builder.newDocument();
-        org.w3c.dom.Element a = doc.createElementNS("", "a");
+        Element a = doc.createElementNS("", "a");
         doc.appendChild(a);
     }
 
@@ -187,4 +188,21 @@ public class ArithmeticTest extends TestCase {
    }  
 
     
+    // XPath 1.0 section 3.7
+    public void testOperatorNamesAsElementNames() throws JaxenException {
+        Element root = doc.getDocumentElement();
+        Element child = doc.createElementNS(null, "div");
+        root.appendChild(child);
+        child.appendChild(doc.createTextNode("3"));
+        assertEquals(Double.valueOf(1), new DOMXPath("div div div").evaluate(root));
+        assertEquals(Double.valueOf(2), new DOMXPath("8 mod child :: div").evaluate(root));
+    }
+
+    public void testWildcardOnBothSidesOfMultiplication() throws JaxenException {
+        Element root = doc.getDocumentElement();
+        Element child = doc.createElementNS(null, "value");
+        root.appendChild(child);
+        child.appendChild(doc.createTextNode("3"));
+        assertEquals(Double.valueOf(9), new DOMXPath("***").evaluate(root));
+    }
 }
