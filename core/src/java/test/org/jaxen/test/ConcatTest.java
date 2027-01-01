@@ -87,4 +87,8 @@ public class ConcatTest extends TestCase {
         
     } 
 
+    public void testConcatConvertsEachArgumentToString() throws JaxenException {
+        BaseXPath xpath = new DOMXPath("concat(true(), ':', -0, /missing, ':', 1 div 0)");
+        assertEquals("true:0:Infinity", xpath.evaluate(doc));
+    }
 }
