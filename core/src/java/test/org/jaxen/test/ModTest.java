@@ -78,4 +78,14 @@ public class ModTest extends TestCase
         
     }
  
+    // XPath 1.0 section 3.5 uses truncating division for mod.
+    public void testRemainderWithSignedOperands() throws JaxenException {
+        assertEquals(Double.valueOf(1), new DOMXPath("7 mod 2").evaluate(null));
+        assertEquals(Double.valueOf(1), new DOMXPath("5 mod 2").evaluate(null));
+        assertEquals(Double.valueOf(1), new DOMXPath("5 mod -2").evaluate(null));
+        assertEquals(Double.valueOf(-1), new DOMXPath("-5 mod 2").evaluate(null));
+        assertEquals(Double.valueOf(-1), new DOMXPath("-5 mod -2").evaluate(null));
+        assertEquals(Double.valueOf(-0.0), new DOMXPath("-4 mod 2").evaluate(null));
+        assertEquals(Double.NaN, new DOMXPath("5 mod 0").evaluate(null));
+    }
 }
