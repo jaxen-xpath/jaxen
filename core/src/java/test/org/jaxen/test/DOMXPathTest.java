@@ -532,4 +532,24 @@ public class DOMXPathTest extends TestCase
     }
 
      
+    public void testRootAndElementStringValuesUseOnlyDescendantText() throws JaxenException {
+        doc.appendChild(doc.createProcessingInstruction("before", "data"));
+        Element root = doc.createElementNS(null, "root");
+        doc.appendChild(root);
+        root.setAttributeNS(null, "id", "ignored");
+        root.appendChild(doc.createTextNode("a"));
+        Element child = doc.createElementNS(null, "child");
+        root.appendChild(child);
+        child.appendChild(doc.createTextNode(" b "));
+        root.appendChild(doc.createComment("ignored"));
+        root.appendChild(doc.createProcessingInstruction("inside", "ignored"));
+        root.appendChild(doc.createTextNode("c"));
+        doc.appendChild(doc.createComment("after"));
+
+        assertSame(doc, new DOMXPath("/").selectSingleNode(child));
+        assertEquals("a b c", new DOMXPath("string(/)").evaluate(child));
+        assertEquals("a b c", new DOMXPath("string(/*)").evaluate(child));
+        assertEquals("data", new DOMXPath("string(/processing-instruction())").evaluate(child));
+        assertEquals("after", new DOMXPath("string(/comment())").evaluate(child));
+    }
 }
