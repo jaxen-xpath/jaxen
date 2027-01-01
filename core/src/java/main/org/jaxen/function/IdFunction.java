@@ -50,6 +50,7 @@ import org.jaxen.Context;
 import org.jaxen.Function;
 import org.jaxen.FunctionCallException;
 import org.jaxen.Navigator;
+import org.jaxen.expr.NodeComparator;
 
 /**
  * <p><b>4.1</b> <code><i>node-set</i> id(<i>object</i>)</code> </p>
@@ -159,6 +160,7 @@ public class IdFunction implements Function
             }
         }
 
+        Collections.sort(uniqueNodes, new NodeComparator(nav));
         return uniqueNodes;
     }
     
