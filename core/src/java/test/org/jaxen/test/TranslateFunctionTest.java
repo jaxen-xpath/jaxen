@@ -191,4 +191,9 @@ public class TranslateFunctionTest extends TestCase {
     }   
     
 
+    public void testFirstMappingWinsForRepeatedCharacters() throws JaxenException
+    {
+        XPath xpath = new DOMXPath("translate('abcab', 'ababc', 'XYQ')");
+        assertEquals("XYXY", xpath.evaluate(doc));
+    }
 }
