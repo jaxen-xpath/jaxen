@@ -52,6 +52,7 @@ import org.jaxen.FunctionCallException;
 import org.jaxen.JaxenException;
 import org.jaxen.dom.DOMXPath;
 import org.w3c.dom.Document;
+import org.w3c.dom.Element;
 
 /**
  * @author Elliotte Rusty Harold
@@ -71,6 +72,24 @@ public class LastTest extends TestCase {
 
     public LastTest(String name) {
         super(name);
+    }
+
+    // XPath 1.0 sections 2.1 and 2.4
+    public void testEachPredicateUsesTheFilteredPositionAndSize() throws JaxenException
+    {
+        Element root = doc.createElementNS(null, "root");
+        doc.appendChild(root);
+        for (int i = 0; i < 6; i++) {
+            root.appendChild(doc.createElementNS(null, "x"));
+        }
+
+        String path = "x[position() mod 2 = 0][position() = last()]";
+        List<?> result = new DOMXPath(path).selectNodes(root);
+        assertEquals(1, result.size());
+        assertSame(root.getChildNodes().item(5), result.get(0));
+
+        String reversed = "x[position() = last()][position() mod 2 = 0]";
+        assertTrue(new DOMXPath(reversed).selectNodes(root).isEmpty());
     }
 
     // test case for JAXEN-55
