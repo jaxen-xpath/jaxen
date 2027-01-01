@@ -233,9 +233,7 @@ public class SubstringFunction implements Function
         for (int jChar = 0, uChar=0; uChar < end; jChar++, uChar++) {
             char c = s.charAt(jChar);
             if (uChar >= start) result.append(c);
-            if (c >= 0xD800) { // get the low surrogate
-                // ???? we could check here that this is indeed a low surroagte
-                // we could also catch StringIndexOutOfBoundsException
+            if (Character.isHighSurrogate(c)) {
                 jChar++;
                 if (uChar >= start) result.append(s.charAt(jChar));
             }

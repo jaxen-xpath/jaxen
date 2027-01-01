@@ -221,6 +221,13 @@ public class SubstringTest extends TestCase {
         
     }
 
+    public void testSubstringWithReplacementCharacterAndSupplementaryCharacter()
+      throws JaxenException {
+        String input = "\uFFFD\uD834\uDD00";
+        assertEquals("\uFFFD", new DOMXPath("substring('" + input + "', 1, 1)").evaluate(doc));
+        assertEquals("\uD834\uDD00", new DOMXPath("substring('" + input + "', 2)").evaluate(doc));
+    }
+
     public void testStringLengthCountsUnicodeCharactersNotJavaChars() 
       throws JaxenException {
    
