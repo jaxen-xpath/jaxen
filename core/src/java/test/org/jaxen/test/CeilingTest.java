@@ -129,4 +129,8 @@ public class CeilingTest extends TestCase {
         
     }    
 
+    public void testCeilingPreservesInfinities() throws JaxenException {
+        assertEquals(Double.POSITIVE_INFINITY, new DOMXPath("ceiling(1 div 0)").evaluate(doc));
+        assertEquals(Double.NEGATIVE_INFINITY, new DOMXPath("ceiling(-1 div 0)").evaluate(doc));
+    }
 }

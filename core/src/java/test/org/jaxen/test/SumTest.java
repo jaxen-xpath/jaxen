@@ -50,6 +50,7 @@ import org.jaxen.JaxenException;
 import org.jaxen.XPath;
 import org.jaxen.dom.DOMXPath;
 import org.w3c.dom.Document;
+import org.w3c.dom.Element;
 
 /**
  * @author Elliotte Rusty Harold
@@ -100,4 +101,20 @@ public class SumTest extends TestCase {
         }
     }    
 
+    public void testSumOfEmptyNodeSetIsZero() throws JaxenException
+    {
+        assertEquals(Double.valueOf(0), new DOMXPath("sum(/*/*)").evaluate(doc));
+    }
+
+    public void testSumConvertsEachNodeStringValue() throws JaxenException
+    {
+        Element root = doc.getDocumentElement();
+        root.setAttributeNS(null, "a", " 1.5 ");
+        root.setAttributeNS(null, "b", "-.5");
+        XPath sum = new DOMXPath("sum(@*)");
+        assertEquals(Double.valueOf(1), sum.evaluate(root));
+
+        root.setAttributeNS(null, "c", "1e2");
+        assertEquals(Double.NaN, sum.evaluate(root));
+    }
 }
