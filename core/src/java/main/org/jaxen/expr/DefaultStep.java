@@ -141,17 +141,22 @@ public abstract class DefaultStep implements Step
             while ( axisNodeIter.hasNext() )
             {
                 Object eachAxisNode = axisNodeIter.next();
-                if ( ! unique.contains( eachAxisNode ) )
+                if (matches(eachAxisNode, support))
                 {
-                    if ( matches( eachAxisNode, support ) )
-                    {
-                        unique.add( eachAxisNode );
-                        interimSet.add( eachAxisNode );
-                    }
+                    interimSet.add(eachAxisNode);
                 }
             }
-            newNodeSet.addAll(getPredicateSet().evaluatePredicates(
-                              interimSet, support ));
+
+            // Predicates need the full axis order and size for each context node.
+            List<?> filtered = getPredicateSet().evaluatePredicates(interimSet, support);
+            for (Object node : filtered)
+            {
+                if (!unique.contains(node))
+                {
+                    unique.add(node);
+                    newNodeSet.add(node);
+                }
+            }
             interimSet.clear();
         }
         return newNodeSet;
