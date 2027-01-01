@@ -65,8 +65,9 @@ class DefaultPlusExpr extends DefaultAdditiveExpr
     Object evaluateChain(List<Object> values, Context context) throws JaxenException
     {
         Navigator nav = context.getNavigator();
-        double result = 0.0;
-        for (int i = values.size() - 1; i >= 0; i--)
+        int last = values.size() - 1;
+        double result = NumberFunction.evaluate( values.get(last), nav ).doubleValue();
+        for (int i = last - 1; i >= 0; i--)
         {
             Number value = NumberFunction.evaluate( values.get(i), nav );
             result += value.doubleValue();
