@@ -153,11 +153,7 @@ class DefaultFunctionCallExpr extends DefaultExpr implements FunctionCallExpr
     public Object evaluate(Context context) throws JaxenException
     {
         String prefix = getPrefix();
-        String namespaceURI = null;
-        // default namespace is not used within XPath expressions
-        if (prefix != null && !"".equals(prefix)) {
-            namespaceURI = context.translateNamespacePrefixToUri(prefix);
-        }
+        String namespaceURI = resolvePrefix(context, prefix);
 
         Function func = context.getFunction(namespaceURI,
                 prefix,

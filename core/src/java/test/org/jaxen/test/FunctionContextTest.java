@@ -146,4 +146,14 @@ public class FunctionContextTest extends TestCase
         
     }
  
+    public void testUnknownPrefixCannotInvokeCoreFunction() throws JaxenException {
+        DOMXPath xpath = new DOMXPath("missing:true()");
+        try {
+            xpath.evaluate(doc);
+            fail("Resolved an unknown prefix to a core function");
+        }
+        catch (UnresolvableException expected) {
+            assertTrue(expected.getMessage().contains("missing"));
+        }
+    }
 }

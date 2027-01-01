@@ -46,6 +46,8 @@ import java.util.Iterator;
 import java.util.List;
 
 import org.jaxen.util.SingleObjectIterator;
+import org.jaxen.Context;
+import org.jaxen.UnresolvableException;
 
 abstract class DefaultExpr implements Expr
 {
@@ -77,5 +79,16 @@ abstract class DefaultExpr implements Expr
         }
 
         return Collections.singletonList(obj);
+    }
+
+    static String resolvePrefix(Context context, String prefix) throws UnresolvableException
+    {
+        // Unprefixed variables and functions never use the default namespace.
+        if (prefix == null || prefix.length() == 0) return null;
+        String uri = context.translateNamespacePrefixToUri(prefix);
+        if (uri == null) {
+            throw new UnresolvableException("XPath expression uses unbound namespace prefix " + prefix);
+        }
+        return uri;
     }
 }
