@@ -117,4 +117,14 @@ public class VariableContextTest extends TestCase
         assertEquals("bar", context.getVariableValue("", "", "foo"));
     }
  
+    public void testVariableBindingsUseExpandedNames() throws JaxenException {
+        SimpleVariableContext variables = new SimpleVariableContext();
+        variables.setVariableValue("x", "plain");
+        variables.setVariableValue("urn:test", "x", "qualified");
+        DOMXPath xpath = new DOMXPath("concat($a:x, '/', $b:x, '/', $x)");
+        xpath.addNamespace("a", "urn:test");
+        xpath.addNamespace("b", "urn:test");
+        xpath.setVariableContext(variables);
+        assertEquals("qualified/qualified/plain", xpath.evaluate(doc));
+    }
 }

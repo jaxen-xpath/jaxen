@@ -184,4 +184,20 @@ public class NamespaceTest extends TestCase {
     }   
     
     
+    public void testPrefixWildcardsMatchNamespaceUriOnEachAxis() throws JaxenException {
+        Element root = doc.createElementNS(null, "root");
+        doc.appendChild(root);
+        Element child = doc.createElementNS("urn:test", "p:item");
+        root.appendChild(child);
+        root.appendChild(doc.createElementNS("urn:other", "q:item"));
+        root.setAttributeNS("urn:test", "p:id", "1");
+        root.setAttributeNS(null, "id", "2");
+
+        DOMXPath xpath = new DOMXPath("@alias:* | child::alias:*");
+        xpath.addNamespace("alias", "urn:test");
+        List<?> result = xpath.selectNodes(root);
+        assertEquals(2, result.size());
+        assertSame(root.getAttributeNodeNS("urn:test", "id"), result.get(0));
+        assertSame(child, result.get(1));
+    }
 }
