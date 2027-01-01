@@ -51,6 +51,7 @@ import org.jaxen.JaxenException;
 import org.jaxen.XPath;
 import org.jaxen.dom.DOMXPath;
 import org.w3c.dom.Document;
+import org.w3c.dom.Node;
 
 /**
  * @author Elliotte Rusty Harold
@@ -103,10 +104,10 @@ public class DefaultNamestepTest extends TestCase {
     
     // XPath 1.0 sections 2.4 and 3.3
     public void testReverseStepAndFilterExpressionPositions() throws JaxenException {
-        org.w3c.dom.Node root = doc.appendChild(doc.createElementNS(null, "root"));
-        org.w3c.dom.Node first = root.appendChild(doc.createElementNS(null, "x"));
-        org.w3c.dom.Node nearest = root.appendChild(doc.createElementNS(null, "x"));
-        org.w3c.dom.Node context = root.appendChild(doc.createElementNS(null, "end"));
+        Node root = doc.appendChild(doc.createElementNS(null, "root"));
+        Node first = root.appendChild(doc.createElementNS(null, "x"));
+        Node nearest = root.appendChild(doc.createElementNS(null, "x"));
+        Node context = root.appendChild(doc.createElementNS(null, "end"));
 
         assertSame(nearest, new DOMXPath("preceding-sibling::x[1]").selectSingleNode(context));
         assertSame(first, new DOMXPath("(preceding-sibling::x)[1]").selectSingleNode(context));
