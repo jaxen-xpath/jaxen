@@ -158,6 +158,16 @@ public class ArithmeticTest extends TestCase {
      
    }   
    
+   
+   public void testAdditionPreservesNegativeZero() 
+      throws JaxenException {
+       
+       XPath xpath = new DOMXPath("string(1 div (-0 + -0))");
+       String result = (String) xpath.evaluate(doc);
+       assertEquals("-Infinity", result);
+       
+   }   
+
 
    public void testNaNNotEqualsString() 
       throws JaxenException {
