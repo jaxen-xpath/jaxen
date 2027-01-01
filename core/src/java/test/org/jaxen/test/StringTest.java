@@ -54,6 +54,8 @@ import org.jaxen.dom.DOMXPath;
 import org.jaxen.dom.DocumentNavigator;
 import org.jaxen.function.StringFunction;
 import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
 
 /**
  * @author Elliotte Rusty Harold
@@ -73,6 +75,31 @@ public class StringTest extends TestCase {
 
     public StringTest(String name) {
         super(name);
+    }
+
+    public void testAdjacentDomTextAndCDataFormOneXPathTextNode() throws JaxenException {
+        Element root = doc.createElementNS(null, "root");
+        doc.appendChild(root);
+        Node first = root.appendChild(doc.createTextNode("a"));
+        root.appendChild(doc.createCDATASection("b"));
+        root.appendChild(doc.createTextNode("c"));
+        Node marker = root.appendChild(doc.createComment("separator"));
+        root.appendChild(doc.createTextNode("d"));
+
+        List<?> nodes = new DOMXPath("text()").selectNodes(root);
+        assertEquals(2, nodes.size());
+        assertSame(first, nodes.get(0));
+        assertSame(first, new DOMXPath("preceding-sibling::text()[1]").selectSingleNode(marker));
+        assertEquals("abc", new DOMXPath("string(text()[1])").evaluate(root));
+        assertEquals("abcd", new DOMXPath("string(.)").evaluate(root));
+        assertEquals(5, root.getChildNodes().getLength());
+    }
+
+    public void testEmptyDomTextDoesNotCreateAnXPathTextNode() throws JaxenException {
+        Element root = doc.createElementNS(null, "root");
+        doc.appendChild(root);
+        root.appendChild(doc.createTextNode(""));
+        assertTrue(new DOMXPath("text()").selectNodes(root).isEmpty());
     }
 
     // test case for JAXEN-55

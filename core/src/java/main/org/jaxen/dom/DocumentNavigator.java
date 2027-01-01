@@ -757,8 +757,32 @@ public class DocumentNavigator extends DefaultNavigator
      */
     public String getTextStringValue (Object object)
     {
-        if (isText(object)) return ((Node)object).getNodeValue();
-        else return null;
+        if (!isText(object)) return null;
+        Node node = (Node) object;
+        if (!isText(node.getPreviousSibling()) && !isText(node.getNextSibling())) {
+            return node.getNodeValue();
+        }
+        while (isText(node.getPreviousSibling())) {
+            node = node.getPreviousSibling();
+        }
+        StringBuilder value = new StringBuilder();
+        while (isText(node)) {
+            value.append(node.getNodeValue());
+            node = node.getNextSibling();
+        }
+        return value.toString();
+    }
+
+    // Use the first nonempty DOM node to represent a run on both forward and reverse axes.
+    private boolean startsTextRun(Node node)
+    {
+        if (node.getNodeValue().length() == 0) return false;
+        Node previous = node.getPreviousSibling();
+        while (isText(previous)) {
+            if (previous.getNodeValue().length() != 0) return false;
+            previous = previous.getPreviousSibling();
+        }
+        return true;
     }
 
 
@@ -1046,6 +1070,11 @@ public class DocumentNavigator extends DefaultNavigator
                         node = stepForward(node);
                         break;
                     }
+                    case Node.TEXT_NODE:
+                    case Node.CDATA_SECTION_NODE:
+                        if (startsTextRun(node)) return;
+                        node = stepForward(node);
+                        break;
                     case Node.DOCUMENT_TYPE_NODE:
                     case Node.ENTITY_NODE:
                     case Node.NOTATION_NODE:
