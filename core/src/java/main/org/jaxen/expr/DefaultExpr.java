@@ -45,12 +45,23 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
+import org.jaxen.JaxenException;
 import org.jaxen.util.SingleObjectIterator;
 import org.jaxen.Context;
 import org.jaxen.UnresolvableException;
 
 abstract class DefaultExpr implements Expr
 {
+    // Jaxen permits a single XML node as a variable value as well as a List.
+    static List asNodeSet(Object value) throws JaxenException
+    {
+        if (value instanceof String || value instanceof Number || value instanceof Boolean)
+        {
+            throw new JaxenException("A predicate or location path requires a node-set");
+        }
+        return convertToList(value);
+    }
+
     public Expr simplify()
     {
         return this;
