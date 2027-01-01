@@ -173,4 +173,16 @@ public class NodesetEqualityTest extends TestCase {
         assertTrue(result.booleanValue());
     }
 
+    // XPath 1.0 section 3.4 allows different nodes to satisfy = and !=.
+    public void testDifferentNodesCanSatisfyBothComparisons() throws JaxenException
+    {
+        assertTrue(new DOMXPath("//b = 'foo' and //b != 'foo'").booleanValueOf(doc));
+        assertTrue(new DOMXPath("//b = //c and //b != //c").booleanValueOf(doc));
+    }
+
+    public void testEmptyNodeSetSatisfiesNeitherComparison() throws JaxenException
+    {
+        assertFalse(new DOMXPath("//d = '' or //d != ''").booleanValueOf(doc));
+        assertFalse(new DOMXPath("//b = //d or //b != //d").booleanValueOf(doc));
+    }
 }
