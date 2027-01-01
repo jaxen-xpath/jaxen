@@ -149,4 +149,8 @@ public class RoundTest extends TestCase {
         assertEquals(Double.doubleToLongBits(-0.0d), Double.doubleToLongBits(result.doubleValue()));
     }
 
+    public void testRoundPreservesIntegersOutsideLongRange() throws JaxenException {
+        assertEquals(Double.valueOf(1e20), new DOMXPath("round(100000000000000000000)").evaluate(doc));
+        assertEquals(Double.valueOf(-1e20), new DOMXPath("round(-100000000000000000000)").evaluate(doc));
+    }
 }
