@@ -403,4 +403,18 @@ public class LangTest extends TestCase {
     }    
 
 
+    public void testAttributeInheritsNearestLanguageIgnoringCase() throws JaxenException {
+        String xml = "http://www.w3.org/XML/1998/namespace";
+        Element root = doc.createElementNS(null, "root");
+        doc.appendChild(root);
+        root.setAttributeNS(xml, "xml:lang", "en");
+        Element child = doc.createElementNS(null, "child");
+        root.appendChild(child);
+        child.setAttributeNS(xml, "xml:lang", "fr-CA");
+        child.setAttributeNS(null, "title", "bonjour");
+
+        assertTrue(new DOMXPath("//@title[lang('FR')]").booleanValueOf(doc));
+        assertTrue(new DOMXPath("//@title[lang('Fr-ca')]").booleanValueOf(doc));
+        assertFalse(new DOMXPath("//@title[lang('en')]").booleanValueOf(doc));
+    }
 }
