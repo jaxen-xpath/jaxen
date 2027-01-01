@@ -45,12 +45,17 @@ import org.jaxen.Navigator;
 import org.jaxen.UnsupportedAxisException;
 
 
-class NodeComparator implements Comparator<Object> {
+/** Compares nodes from a single document in XPath document order. */
+public final class NodeComparator implements Comparator<Object> {
     
     private Navigator navigator;
 
 
-    NodeComparator(Navigator navigator) {
+    /**
+     * Creates a comparator for the specified object model.
+     * @param navigator the navigator used to traverse the document
+     */
+    public NodeComparator(Navigator navigator) {
         this.navigator = navigator;
     }
     

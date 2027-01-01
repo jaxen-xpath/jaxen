@@ -236,4 +236,12 @@ public class IdTest extends TestCase {
         assertEquals(1, result.size());
     }
 
+    public void testIdUsesDocumentOrderForPositionsAndStringConversion()
+      throws JaxenException, SAXException, IOException {
+        String xml = "<!DOCTYPE root [<!ATTLIST a id ID #REQUIRED>]>"
+                + "<root><a id='one'>first</a><a id='two'>second</a></root>";
+        Document document = builder.parse(new InputSource(new StringReader(xml)));
+        assertEquals("first", new DOMXPath("string(id('two one')[1])").evaluate(document));
+        assertEquals("first", new DOMXPath("string(id('two one'))").evaluate(document));
+    }
 }
